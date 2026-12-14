@@ -1154,3 +1154,13 @@ html:has(.modal-lab[open]) { overflow: hidden; }
   .arte-reels { display: block; width: 138vw; }
   .dado-mobile { display: none !important; }
 }
+
+/* Números dos selos sem encostar no olhinho: escala junto com a arte */
+.dado-cenario { font-size: 1.12cqw; margin-left: .55cqw; }
+.dado-periodo, .dado-distante { font-size: .8cqw; }
+
+/* Página da VSL: mais respiro entre o vídeo e o rodapé, logo menor */
+.chamada-lab { padding-bottom: clamp(56px, 9vh, 88px); }
+.abertura { padding-bottom: clamp(40px, 7vh, 72px); }
+.rodape-lab .casca { gap: 18px; padding: 44px 0 48px; }
+.rodape-lab img { width: 78px; height: 46px; }

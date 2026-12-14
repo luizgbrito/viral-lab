@@ -898,3 +898,7 @@ strong, b { color: var(--branco); font-weight: 600; }
 .cta-nota svg { color: var(--verde-vivo); }
 .aviso-chip svg { color: var(--ambar); }
 .dado-cenario .icone, .dado-cenario::before { color: var(--verde-vivo); }
+
+/* Números dos selos sem encostar no olhinho: escala junto com a arte */
+.dado-cenario { font-size: 1.12cqw; margin-left: .55cqw; }
+.dado-periodo, .dado-distante { font-size: .8cqw; }

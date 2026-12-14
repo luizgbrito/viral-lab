@@ -1352,3 +1352,147 @@ html:has(.secao-clara), .vendas:has(.secao-clara) { overflow-x: clip; }
   mask-image: radial-gradient(closest-side, #000 62%, transparent);
 }
 @media (min-width: 980px) { .abertura.dividida .hero-texto::before { inset: -40px -60px; } }
+
+/* ===================================================================
+   Página longa com mais vida (14/12/2026)
+   Cor sutil com intenção: verde = método e resultado, âmbar = dor.
+   Profundidade: brilhos de ambiente, bordas em degradê, ícones em
+   blocos, números em destaque e divisões suaves entre as seções.
+   =================================================================== */
+.longa {
+  --verde-suave: #16d97c;
+  --ambar: #ffb547;
+  --borda-viva: linear-gradient(145deg, #ffffff2e, #ffffff0a 38%, #ffffff05 62%, #16d97c38);
+}
+
+/* Brilho de ambiente atrás das seções (sem vazar pro lado) */
+.longa .bloco-lab { position: relative; isolation: isolate; }
+.longa .bloco-lab::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  inset: 4% auto auto -12%; width: 62%; height: 70%;
+  background: radial-gradient(closest-side, #16d97c14, transparent);
+  filter: blur(10px);
+}
+.longa .bloco-lab:nth-of-type(even)::before { inset: 10% -12% auto auto; background: radial-gradient(closest-side, #8fb3ff0f, transparent); }
+.longa #problema::before { background: radial-gradient(closest-side, #ffb5470f, transparent); }
+.longa .secao-clara::before, .longa .faq-secao::before { filter: none; }
+
+/* Divisão suave entre as seções */
+.longa #conteudo-apos-vsl > section.bloco-lab:not(.secao-clara) + section.bloco-lab:not(.secao-clara) {
+  border-top: 1px solid transparent;
+  border-image: linear-gradient(90deg, transparent, #ffffff17 30%, #16d97c33 50%, #ffffff17 70%, transparent) 1;
+}
+
+/* Títulos: palavra em destaque ganha um traço verde discreto */
+.longa h2 .metal, .longa .hero-texto h1 .metal {
+  background: linear-gradient(165deg, #ffffff 8%, #dfe5e2 42%, #a9ecc9 78%, #e6f6ee 100%);
+  -webkit-background-clip: text; background-clip: text;
+}
+.longa .secao-clara h2 .metal { background: linear-gradient(165deg, #2a2a2a 10%, #111 45%, #0b7a45 100%); -webkit-background-clip: text; background-clip: text; }
+.longa .texto-lab p, .longa .intro-lab { color: #c9c9c9; }
+.longa .secao-clara .texto-lab p { color: #555; }
+
+/* Cartões com borda em degradê e brilho verde no hover */
+.longa .celula:not(.secao-clara .celula),
+.longa .etapas-lab li,
+.longa .numeros-jube > div {
+  border: 1px solid transparent;
+  background:
+    radial-gradient(120% 80% at 0% 0%, #ffffff0a, transparent 55%) padding-box,
+    linear-gradient(160deg, #171717, #0e0e0e) padding-box,
+    var(--borda-viva) border-box;
+  box-shadow: 0 30px 60px -38px #000, inset 0 1px 0 #ffffff0d;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .longa .grade-lab > .celula:not(.secao-clara .celula):hover,
+  .longa .etapas-lab li:hover {
+    border-color: transparent;
+    box-shadow: 0 30px 60px -36px #000, 0 0 0 1px #16d97c40, 0 18px 50px -24px #16d97c40;
+  }
+}
+
+/* Ícone dos cartões dentro de um bloquinho verde */
+.longa .celula h3.com-icone { gap: 12px; }
+.longa .celula h3.com-icone .icone {
+  display: grid; place-items: center; flex: none;
+  width: 36px; height: 36px; border-radius: 11px;
+  font-size: 1rem; color: var(--verde-suave);
+  background: #16d97c14; border: 1px solid #16d97c33;
+}
+.longa .secao-clara .celula h3.com-icone .icone { color: #0b9a55; background: #16d97c1a; border-color: #16d97c40; }
+
+/* Números grandes em cromo com toque verde */
+.longa .marcos dd, .longa .numeros-jube strong, .longa .numeros-jube b {
+  background: linear-gradient(170deg, #ffffff 15%, #d9e4df 50%, #7fe3b2 110%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Problema: tom âmbar discreto, e o último passo aponta a saída */
+.longa .sintomas-lab li {
+  border: 1px solid transparent;
+  background: linear-gradient(#141414, #121212) padding-box, linear-gradient(150deg, #ffffff1f, #ffffff08) border-box;
+}
+.longa .sintomas-lab .icone { color: var(--ambar); }
+.longa .sintomas-lab li:last-child {
+  background: linear-gradient(132deg, #1d2a23, #131714 76%) padding-box, linear-gradient(140deg, #16d97c66, #ffffff12) border-box;
+}
+.longa .sintomas-lab li:last-child .icone { color: var(--verde-suave); }
+.longa #problema .celula ul { list-style: none; padding-left: 0; }
+.longa #problema .celula li { position: relative; padding-left: 18px; }
+.longa #problema .celula li::before {
+  content: ""; position: absolute; left: 2px; top: .62em;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--ambar); box-shadow: 0 0 10px #ffb54766;
+}
+
+/* Etapas do protocolo com número verde */
+.longa .etapas-lab li::before {
+  border-color: #16d97c4d; background: #16d97c14; color: var(--verde-suave);
+  font-weight: 600;
+}
+
+/* Treinamento: o cartão principal ganha um halo */
+.longa .produto-lab {
+  background:
+    radial-gradient(70% 90% at 0% 0%, #16d97c1f, transparent 60%) padding-box,
+    radial-gradient(60% 80% at 100% 100%, #8fb3ff12, transparent 60%) padding-box,
+    linear-gradient(160deg, #161616, #0d0d0d) padding-box,
+    var(--borda-viva) border-box;
+  border: 1px solid transparent;
+}
+
+/* Oferta: halo verde atrás do cartão e borda viva */
+.longa .oferta-secao { background: radial-gradient(ellipse 760px 620px at 50% 45%, #16d97c14, transparent 70%); }
+.longa .oferta-lab {
+  border: 1px solid transparent;
+  background:
+    radial-gradient(ellipse 480px 205px at 50% 0, #3b3b3b9c, transparent) padding-box,
+    linear-gradient(#121212, #0f0f0f) padding-box,
+    linear-gradient(160deg, #ffffff40, #ffffff0d 40%, #16d97c66) border-box;
+  box-shadow: 0 40px 90px -30px #000, 0 0 80px -30px #16d97c40, inset 0 1px 1px #ffffff14;
+}
+
+/* Garantia: brilho atrás do selo */
+.longa .garantia-lab {
+  border: 1px solid transparent;
+  background:
+    radial-gradient(40% 70% at 18% 50%, #16d97c1a, transparent 70%) padding-box,
+    linear-gradient(160deg, #161616, #0d0d0d) padding-box,
+    var(--borda-viva) border-box;
+}
+.longa .selo-garantia { filter: drop-shadow(0 20px 40px #0009) drop-shadow(0 0 30px #16d97c26); }
+
+/* Fechamento: o caminho antigo apagado, o novo aceso */
+.longa .fechamento .celula:first-child { opacity: .72; }
+.longa .fechamento .celula:first-child h3::before { content: "\F62A"; font-family: "Viral Icons"; margin-right: 10px; color: #ff7a7a; font-size: .9em; }
+.longa .fechamento .celula + .celula {
+  background:
+    radial-gradient(90% 120% at 100% 0%, #16d97c24, transparent 60%) padding-box,
+    linear-gradient(160deg, #1a1d1b, #0f1110) padding-box,
+    linear-gradient(140deg, #16d97c80, #ffffff14 60%) border-box;
+}
+.longa .fechamento .celula + .celula h3::before { content: "\F272"; font-family: "Viral Icons"; margin-right: 10px; color: var(--verde-suave); font-size: .9em; }
+
+/* Faixa corrida e selos do topo com um pouco mais de presença */
+.longa .faixa-corrida { background: linear-gradient(90deg, #16d97c0a, #ffffff06 50%, #16d97c0a); }

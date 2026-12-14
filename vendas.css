@@ -1165,3 +1165,161 @@ html:has(.modal-lab[open]) { overflow: hidden; }
 .rodape-lab .casca { gap: 18px; padding: 44px 0 48px; }
 .rodape-lab img { width: 78px; height: 46px; }
 .rodape-lab .casca { font-size: .62rem; letter-spacing: .04em; }
+
+/* ===================================================================
+   Página longa: melhorias inspiradas na referência (14/12/2026)
+   Tudo com classes próprias, a página curta da VSL não muda.
+   =================================================================== */
+
+/* Topo: texto + vídeo */
+.hero-texto { display: grid; justify-items: center; text-align: center; max-width: 640px; margin-bottom: 22px; }
+.hero-selos, .hero-confianca { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; padding: 0; }
+.hero-selos li {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 7px 13px; border-radius: 999px;
+  border: 1px solid #ffffff1f; background: #ffffff0d; backdrop-filter: blur(8px);
+  color: #e6e6e6; font: 500 .68rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase;
+}
+.hero-selos .icone { color: var(--verde); font-size: 1.15em; }
+.hero-texto h1 {
+  margin-top: 18px;
+  font: 650 clamp(1.75rem, 6.4vw, 3.35rem)/1.04 "Geist", sans-serif;
+  letter-spacing: -.055em; text-wrap: balance;
+}
+.hero-sub { margin-top: 14px; max-width: 48ch; color: var(--cinza); font-size: clamp(.95rem, 2.4vw, 1.08rem); line-height: 1.55; text-wrap: pretty; }
+.hero-acao { display: none; }
+.hero-preco { margin-top: 14px; color: var(--branco); font: 600 .98rem/1.3 "Geist", sans-serif; }
+.hero-preco span { color: var(--cinza); font-weight: 400; }
+.hero-confianca { margin-top: 18px; gap: 8px 20px; }
+.hero-confianca li { display: inline-flex; align-items: center; gap: 7px; color: #a9a9a9; font-size: .82rem; }
+.hero-confianca .icone { color: var(--verde); }
+
+@media (min-width: 980px) {
+  .abertura.dividida {
+    grid-template-columns: minmax(0, 1fr) auto;
+    justify-items: stretch;
+    align-items: center;
+    column-gap: clamp(40px, 6vw, 96px);
+    width: min(100%, 1180px);
+    margin-inline: auto;
+    padding: clamp(48px, 9vh, 96px) 32px clamp(40px, 7vh, 72px);
+  }
+  .abertura.dividida .cenario-reels { left: 50%; width: 100vw; translate: -50% 0; }
+  .abertura.dividida .arte-reels { -webkit-mask-image: linear-gradient(90deg, transparent 0 40%, #000 66%); mask-image: linear-gradient(90deg, transparent 0 40%, #000 66%); }
+  .abertura.dividida .hero-texto { justify-items: start; text-align: left; margin: 0; }
+  .abertura.dividida .hero-selos, .abertura.dividida .hero-confianca { justify-content: flex-start; }
+  .abertura.dividida .hero-acao { display: grid; justify-items: start; margin-top: 30px; }
+  .abertura.dividida .quadro-video { width: clamp(280px, calc((100svh - 160px) * 9 / 16), 380px); }
+  .vendas:has(.abertura.dividida) .chamada-topo { display: none; }
+}
+
+/* Faixa corrida com os números reais */
+.faixa-corrida {
+  display: flex; overflow: hidden;
+  margin-block: 8px clamp(10px, 3vw, 28px);
+  border-block: 1px solid #ffffff12;
+  background: #ffffff05;
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.faixa-corrida ul {
+  list-style: none; flex: none; display: flex; gap: 44px; margin: 0; padding: 16px 22px;
+  animation: correr-faixa 38s linear infinite;
+}
+.faixa-corrida li { display: inline-flex; align-items: center; gap: 9px; white-space: nowrap; color: #d9d9d9; font: 500 .9rem/1 "Geist", sans-serif; letter-spacing: -.01em; }
+.faixa-corrida .icone { color: var(--verde); font-size: 1.05em; }
+@keyframes correr-faixa { to { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) { .faixa-corrida ul { animation: none; } }
+
+/* Etiqueta das seções em pílula */
+.vendas .micro.com-icone {
+  display: inline-flex; width: fit-content;
+  padding: 7px 13px 7px 11px; border-radius: 999px;
+  border: 1px solid #ffffff1c; background: #ffffff0a;
+  font-size: .66rem;
+}
+.vendas .cabeca-central .micro.com-icone, .vendas .fechamento > .micro.com-icone { margin-inline: auto; }
+.vendas .micro.com-icone .icone { color: var(--verde); opacity: 1; }
+
+/* Seções claras pra dar respiro (como na referência), em off-white neutro */
+.secao-clara {
+  --branco: #111;
+  --cinza: #5b5b5b;
+  --linha: #e2e2de;
+  --papel: #ffffff;
+  position: relative;
+  color: #111;
+  background: #f3f3f0;
+  box-shadow: 0 0 0 100vmax #f3f3f0;
+  clip-path: inset(0 -100vmax);
+}
+.secao-clara::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; translate: -50% 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(#0000001a 1px, transparent 1.2px) 0 0 / 22px 22px;
+  mask-image: linear-gradient(#000, transparent 70%);
+}
+.secao-clara { isolation: isolate; }
+.secao-clara .metal { background: linear-gradient(165deg, #3a3a3a 10%, #111 50%, #5a5a5a 100%); -webkit-background-clip: text; background-clip: text; }
+.secao-clara .micro { color: #4a4a4a; }
+.secao-clara .micro.com-icone { border-color: #00000014; background: #fff; box-shadow: 0 1px 2px #0000000d; }
+.secao-clara .micro.com-icone .icone { color: #0fae62; }
+.secao-clara .celula {
+  background: #fff; border-color: #e4e4e0;
+  box-shadow: 0 1px 0 #fff inset, 0 18px 40px -24px #00000040;
+}
+.secao-clara .celula::after { background: none; }
+.secao-clara .celula .icone { color: #0fae62; }
+.secao-clara .texto-lab p, .secao-clara .celula p:not(.micro):not(.valor-presente) { color: #555; }
+.secao-clara .faq-lab details { background: #fff; border-color: #e4e4e0; box-shadow: 0 10px 30px -24px #00000040; }
+.secao-clara .faq-lab details p { color: #555; }
+.secao-clara .faq-lab details p a { color: #111; }
+.secao-clara .faq-lab summary::after { color: #111; border-color: #d8d8d4; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .secao-clara .grade-lab > .celula:hover { border-color: #cfcfca; }
+}
+
+/* Valor dos presentes */
+.valor-presente {
+  display: inline-flex; align-items: center; gap: 8px; width: fit-content;
+  margin-top: 10px !important; padding: 5px 11px; border-radius: 999px;
+  background: #16d97c1f; color: #0b8a4d; font: 700 .72rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase;
+}
+.valor-presente s { color: #7a7a7a; font-weight: 500; }
+
+/* Fechamento: preço e garantias embaixo do botão */
+.fechamento { display: grid; justify-items: center; text-align: center; }
+.fechamento .grade-lab { width: 100%; text-align: left; }
+.fechamento-preco { margin-top: 16px; }
+
+/* Ainda tem dúvida? */
+.duvida-lab {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px 24px;
+  margin-bottom: clamp(48px, 8vw, 96px); padding: clamp(22px, 3vw, 32px);
+  border: 1px solid var(--linha); border-radius: 28px;
+  background: linear-gradient(135deg, #161616, #0f0f0f);
+}
+.duvida-icone {
+  display: grid; place-items: center; width: 56px; height: 56px; border-radius: 18px;
+  background: #16d97c1a; border: 1px solid #16d97c4d; color: var(--verde); font-size: 1.5rem;
+}
+.duvida-texto h2 { font-size: clamp(1.25rem, 3vw, 1.6rem); letter-spacing: -.04em; }
+.duvida-texto p { margin-top: 6px; color: var(--cinza); }
+.vendas .duvida-botao { min-height: 54px; }
+.duvida-botao .icone { color: #0fae62; font-size: 1.15em; }
+@media (max-width: 720px) {
+  .duvida-lab { grid-template-columns: auto 1fr; }
+  .duvida-botao { grid-column: 1 / -1; width: 100%; }
+}
+
+html:has(.secao-clara), .vendas:has(.secao-clara) { overflow-x: clip; }
+
+@media (max-width: 979px) {
+  /* no celular a arte desce pra ficar ao lado do vídeo, sem passar por cima do título */
+  .abertura.dividida .arte-reels { top: var(--topo-arte, 300px); }
+}
+@media (max-width: 600px) {
+  .hero-selos { gap: 6px; }
+  .hero-selos li { padding: 6px 10px; font-size: .58rem; letter-spacing: .07em; }
+  .abertura.dividida { padding-top: 40px !important; }
+  .vendas .duvida-botao { justify-self: stretch; width: 100%; }
+  .duvida-lab { align-items: start; }
+}

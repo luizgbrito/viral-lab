@@ -902,3 +902,19 @@ strong, b { color: var(--branco); font-weight: 600; }
 /* Números dos selos sem encostar no olhinho: escala junto com a arte */
 .dado-cenario { font-size: 1.12cqw; margin-left: .55cqw; }
 .dado-periodo, .dado-distante { font-size: .8cqw; }
+
+/* Texto sempre legível sobre a arte do fundo: blur sutil atrás do bloco */
+.aviso { position: relative; z-index: 1; }
+.aviso::before {
+  content: "";
+  position: absolute;
+  inset: -28px -48px;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 48px;
+  background: radial-gradient(closest-side, #0a0a0ab3 55%, #0a0a0a00);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+  -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent);
+  mask-image: radial-gradient(closest-side, #000 62%, transparent);
+}

@@ -1323,3 +1323,32 @@ html:has(.secao-clara), .vendas:has(.secao-clara) { overflow-x: clip; }
   .vendas .duvida-botao { justify-self: stretch; width: 100%; }
   .duvida-lab { align-items: start; }
 }
+
+/* /vsl: vídeo com o mesmo tamanho e acabamento do vídeo da up1 */
+.vsl-curta .quadro-video {
+  width: min(100%, 400px);
+  max-width: none;
+  border-radius: 24px;
+  border-color: #454545;
+  box-shadow: 0 34px 80px -28px #000, 0 0 0 6px #ffffff06, inset 0 1px 0 #ffffff12;
+}
+@media (max-width: 600px) {
+  .vsl-curta .quadro-video { width: min(340px, 100%); max-width: none; border-radius: 20px; }
+}
+
+/* Texto sempre legível sobre a arte do fundo: blur sutil atrás do bloco */
+.hero-texto { position: relative; z-index: 1; }
+.hero-texto::before {
+  content: "";
+  position: absolute;
+  inset: -28px -48px;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 48px;
+  background: radial-gradient(closest-side, #0a0a0ab3 55%, #0a0a0a00);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+  -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent);
+  mask-image: radial-gradient(closest-side, #000 62%, transparent);
+}
+@media (min-width: 980px) { .abertura.dividida .hero-texto::before { inset: -40px -60px; } }

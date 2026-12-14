@@ -1,0 +1,60 @@
+/* Bootstrap Icons, distribuído sob a licença MIT. */
+@font-face {
+  font-family: "Viral Icons";
+  src: url("fonts/bootstrap-icons.woff2") format("woff2");
+  font-display: block;
+}
+.icone {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 1em;
+  height: 1em;
+  font-family: "Viral Icons";
+  font-size: 1em;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1;
+}
+.icone::before { content: var(--glifo); }
+.icone-seta { --glifo: "\f123"; }
+.icone-salvar { --glifo: "\f1a2"; }
+.icone-alvo { --glifo: "\f1de"; }
+.icone-reels { --glifo: "\f21b"; }
+.icone-camera { --glifo: "\f21f"; }
+.icone-chat { --glifo: "\f24a"; }
+.icone-check { --glifo: "\f272"; }
+.icone-cartao { --glifo: "\f2dc"; }
+.icone-visualizacoes { --glifo: "\f341"; }
+.icone-roteiro { --glifo: "\f38b"; }
+.icone-heart { --glifo: "\f417"; }
+.icone-instagram { --glifo: "\f437"; }
+.icone-camadas { --glifo: "\f45b"; }
+.icone-gancho { --glifo: "\f46d"; }
+.icone-cadeado { position: relative; }
+.icone-cadeado::before {
+  content: "";
+  position: absolute;
+  inset: .06em .265em .5em;
+  border: .09em solid currentColor;
+  border-bottom: 0;
+  border-radius: .4em .4em 0 0;
+}
+.icone-cadeado::after {
+  content: "";
+  position: absolute;
+  inset: .49em .12em .08em;
+  border: .09em solid currentColor;
+  border-radius: .17em;
+}
+.icone-pessoa { --glifo: "\f4d6"; }
+.icone-play { --glifo: "\f4f1"; }
+.icone-pergunta { --glifo: "\f505"; }
+.icone-edicao { --glifo: "\f528"; }
+.icone-garantia { --glifo: "\f52f"; }
+.icone-crescimento { --glifo: "\f673"; }
+.icone-pix { --glifo: "\f6ae"; }
+.icone-enviar { --glifo: "\f6c0"; }
+.icone-repetir { --glifo: "\f813"; }
+.icone-seta-direita { --glifo: "\f138"; }
+.icone-whatsapp { --glifo: "\f618"; }

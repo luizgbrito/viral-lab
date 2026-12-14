@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0a0a">
+<title>Plano Viralizaí com desconto | Viral LAB</title>
+<!-- Cole aqui o pixel do Meta, a tag do Google e o script de UTM, como nas páginas do SCD -->
+<link rel="stylesheet" href="../oferta-pos.css">
+</head>
+<body data-etapa="downsell-1">
+
+
+  <main class="pagina-carta">
+    <!-- ======= HERO (foto + carta) ======= -->
+    <section class="hero">
+      <div class="hero-foto" aria-hidden="true"></div>
+      <div class="hero-dentro">
+        <div class="carta">
+          <h1>Eu sei que receber seus roteiros prontos, escritos pela minha equipe pro seu nicho, só pra você abrir, gravar e postar, mudaria o seu Instagram como um passe de mágica…</h1>
+          <p>Somente <strong>AQUI</strong> e <strong>AGORA</strong>, você pode entrar no <strong>Plano Viralizaí</strong> com <span class="hl">R$200,00 de desconto</span>!</p>
+          <p>Milhares de pessoas <span class="hl">travam</span> todos os dias na frente da câmera. Escrevem o roteiro, apagam, escrevem de novo, ficam na dúvida se tá bom e, no fim do dia, <span class="hl">não gravam nada</span>.</p>
+          <p>Entendo a <span class="hl">dor de passar horas quebrando a cabeça</span> pensando "meu Deus, o que eu vou postar hoje?" e a <span class="hl">frustração de postar um vídeo que morre nas 200 views</span>. Não deixe que esse sentimento te impeça de ter o perfil que você <span class="hl">merece</span>.</p>
+          <p class="centro">É por isso que eu não vou desistir de te ajudar…</p>
+          <p>Já foi provado, por mim e pelos meus alunos, que começar com os roteiros prontos tem o poder de <span class="hl">pular as duas fases mais difíceis</span> de quem produz conteúdo: descobrir o que postar e escrever o roteiro. Você começa direto na <strong>gravação</strong>, com roteiros escritos nos formatos que viralizam, pro seu nicho e no seu jeito de falar.</p>
+          <p>A dor de travar na frente da câmera pode acabar <span class="hl">agora</span>!</p>
+          <p>E, por você ter chegado até aqui, você recebe um <span class="hl">desconto exclusivo</span> pra entrar no <strong>Plano Viralizaí</strong> e finalmente ver gente nova te assistindo e te seguindo todo dia.</p>
+          <p>Aproveite essa oportunidade pra finalmente parar de postar no escuro.</p>
+          <p>Garanta o seu desconto no botão abaixo e comece a gravar seus roteiros prontos <span class="hl">ainda essa semana</span>!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= OFERTA ======= -->
+    <section class="bloco rv">
+      <h2>Chega de só sonhar em viralizar!</h2>
+      <p class="lead">Aproveite o seu desconto e entre no <strong>Plano Viralizaí</strong>: seu perfil ajustado palavra por palavra, os 28 roteiros do Protocolo 14x2 escritos pro seu nicho e a reescrita no seu Formato Assinatura, <span class="hl">tudo pronto na sua mão</span>.</p>
+
+      <!-- BOTÃO SIM -->
+      <div class="cta-wrap">
+        <a class="cta" href="https://pay.hub.la/TROCAR-ID-VIRALIZAI-D1/upsell">Sim, quero meus roteiros prontos com desconto</a>
+      </div>
+      <!-- RECUSAR (vai para o Downsell 2) -->
+      <div class="decline">
+        <a href="../downsell-2/">Agora não, prefiro seguir em frente...</a>
+      </div>
+      <p class="nota-preco">De <s>R$497,00</s> por <b>R$297,00</b> à vista (economia de R$200,00)<br>ou 12x de R$30,72</p>
+
+      <!-- TROCAR MEIO DE PAGAMENTO -->
+      <section class="pay-section">
+      <h2>Precisa trocar o meio de pagamento?</h2>
+      <ul class="pay-list">
+        <li><span class="num">1</span> Se você pagou no pix, e quer passar agora no cartão;</li>
+        <li><span class="num">2</span> Se quer pagar com 2 cartões;</li>
+        <li><span class="num">3</span> Se quer pagar com pix + cartão;</li>
+        <li><span class="num">4</span> Se quer trocar para qualquer outro meio de pagamento;</li>
+      </ul>
+      <a class="pay-btn" href="https://pay.hub.la/TROCAR-ID-VIRALIZAI-D1">Desejo trocar o método de pagamento</a>
+    </section>
+    </section>
+  </main>
+
+  <!-- ======= RODAPÉ ======= -->
+  <footer class="rodape">
+    <img src="../imagens/viral-lab-transparente.webp" width="120" height="70" alt="Viral LAB">
+    <p>Todos os direitos reservados ® 2026</p>
+    <p>Viral Educação</p>
+  </footer>
+
+  <script>
+    /* Entrada suave dos blocos ao rolar */
+    (function () {
+      var alvos = document.querySelectorAll('.rv');
+      if (!('IntersectionObserver' in window)) { alvos.forEach(function (el) { el.classList.add('in'); }); return; }
+      var io = new IntersectionObserver(function (itens) {
+        itens.forEach(function (i) { if (i.isIntersecting) { i.target.classList.add('in'); io.unobserve(i.target); } });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      alvos.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+</body>
+</html>

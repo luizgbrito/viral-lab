@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0a0a">
+<title>Plano Viralizaí | Viral LAB</title>
+<!-- Cole aqui o pixel do Meta, a tag do Google e o script de UTM, como nas páginas do SCD -->
+<link rel="stylesheet" href="../icones.css">
+<link rel="stylesheet" href="../oferta-pos.css">
+</head>
+<body data-etapa="upsell-1">
+
+  <main class="pagina">
+    <!-- ======= FUNDO: prints de Reels com os números, igual à página de vendas ======= -->
+    <div class="cenario-reels" aria-hidden="true">
+      <div class="arte-reels">
+        <span class="dado-cenario dado-reel">910 mil</span>
+        <span class="dado-cenario dado-painel">2,2 mi</span>
+        <span class="dado-cenario dado-periodo">774 mil</span>
+        <span class="dado-cenario dado-distante">774 mil</span>
+        <span class="dado-cenario dado-repetido">910 mil</span>
+        <span class="dado-cenario dado-inferior">1,8 mi</span>
+      </div>
+      <span class="dado-mobile dado-mobile-esq"><i class="icone icone-visualizacoes"></i>910 mil</span>
+      <span class="dado-mobile dado-mobile-meio"><i class="icone icone-visualizacoes"></i>1,8 mi</span>
+      <span class="dado-mobile dado-mobile-dir"><i class="icone icone-visualizacoes"></i>2,2 mi</span>
+    </div>
+
+    <!-- ======= AVISO ======= -->
+    <header class="aviso">
+      <span class="aviso-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6 15 14H1L8 1.6Z" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 6v3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="8" cy="11.7" r="1" fill="currentColor"/></svg>Atenção:</span>
+      <h1>Não feche ou atualize<br>essa página</h1>
+      <p class="sub">Assista ao vídeo abaixo e descubra como <strong>acelerar em 10x seus resultados</strong></p>
+    </header>
+
+    <!-- ======= VÍDEO VTURB ======= -->
+    <!-- Cole o embed do VTurb dentro de #vturb-player (troque o placeholder) -->
+    <div id="vturb-player" class="video">
+      <div class="video-placeholder">
+        <span class="play" aria-hidden="true"></span>
+        <small>Vídeo do Plano Viralizaí</small>
+      </div>
+    </div>
+
+    <!-- ======= BOTÃO PULSANTE (liberado pelo vídeo) ======= -->
+    <div class="cta-wrap esconder">
+      <a class="cta" href="https://pay.hub.la/TROCAR-ID-VIRALIZAI/upsell">Sim, quero que a equipe do Vinícius escreva os meus roteiros</a>
+    </div>
+
+    <!-- ======= RECUSAR ======= -->
+    <div class="decline esconder">
+      <a href="../downsell/">Agora não, prefiro escrever meus roteiros sozinho...</a>
+    </div>
+
+    <!-- ======= TROCAR MEIO DE PAGAMENTO (liberado pelo vídeo) ======= -->
+    <section class="pay-section esconder">
+      <h2>Precisa trocar o meio de pagamento?</h2>
+      <ul class="pay-list">
+        <li><span class="num">1</span> Se você pagou no pix, e quer passar agora no cartão;</li>
+        <li><span class="num">2</span> Se quer pagar com 2 cartões;</li>
+        <li><span class="num">3</span> Se quer pagar com pix + cartão;</li>
+        <li><span class="num">4</span> Se quer trocar para qualquer outro meio de pagamento;</li>
+      </ul>
+      <a class="pay-btn" href="https://pay.hub.la/TROCAR-ID-VIRALIZAI">Desejo trocar o método de pagamento</a>
+    </section>
+  </main>
+
+  <!-- ======= RODAPÉ ======= -->
+  <footer class="rodape">
+    <img src="../imagens/viral-lab-transparente.webp" width="120" height="70" alt="Viral LAB">
+    <p>Todos os direitos reservados ® 2026</p>
+    <p>Viral Educação</p>
+  </footer>
+
+  <script>
+    /* =====================================================================
+       LIBERAÇÃO DOS BOTÕES — SINCRONIZADO COM O VÍDEO (VTurb / smartplayer)
+       Os elementos com a classe ".esconder" começam ocultos e aparecem
+       quando o vídeo passa de SECONDS_TO_DISPLAY segundos.
+       >> Ajuste apenas SECONDS_TO_DISPLAY (em segundos). Ex.: 480 = 8 min.
+       >> Sem player na página, libera após FALLBACK_NO_PLAYER_SECONDS.
+       >> Prévia: abra com ?ver=1 no fim do endereço pra ver tudo liberado.
+       ===================================================================== */
+    var SECONDS_TO_DISPLAY = 480;
+    var FALLBACK_NO_PLAYER_SECONDS = 480;
+    (function liberarBotoes() {
+      var revelado = false, elapsed = 0;
+      function mostrar() {
+        if (revelado) return;
+        revelado = true;
+        document.querySelectorAll('.esconder').forEach(function (el) { el.classList.remove('esconder'); el.classList.add('revelado'); });
+      }
+      if (new URLSearchParams(location.search).get('ver') === '1') { mostrar(); return; }
+      var timer = setInterval(function () {
+        elapsed += 1;
+        var sp = (typeof smartplayer !== 'undefined' && smartplayer.instances && smartplayer.instances[0] && smartplayer.instances[0].video) ? smartplayer.instances[0].video : null;
+        if (sp) {
+          if (sp.currentTime > SECONDS_TO_DISPLAY) { mostrar(); clearInterval(timer); }
+        } else if (elapsed >= FALLBACK_NO_PLAYER_SECONDS) {
+          mostrar(); clearInterval(timer);
+        }
+      }, 1000);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+/* Upsell, downsell e fim do fluxo: mesmo acabamento da página de vendas.
+   Preto e branco cromado, verde lima da marca só nos detalhes. */
+.etapa-lab {
+  --fundo: #0a0a0a;
+  --branco: #f5f6f7;
+  --cinza: #bababa;
+  --verde: #16d97c;
+  --linha: #262626;
+  --papel: #111111;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --ez: cubic-bezier(.16, 1, .3, 1);
+  font-family: "Geist", "Inter", sans-serif;
+  background:
+    radial-gradient(at 20% 80%, #ffffff0a 1px, transparent 0) 0 0 / 2px 2px,
+    radial-gradient(ellipse 640px 560px at 50% 120px, #242424 0%, transparent 75%),
+    radial-gradient(ellipse 700px 600px at 100% 95%, #181818 0%, transparent 85%),
+    var(--fundo);
+}
+.etapa-lab ::selection { background: #c5c5c5; color: #0a0a0a; }
+.etapa-lab :focus-visible { outline-color: #f3f5fa; }
+
+/* Topo */
+.etapa-lab .pos-compra { max-width: 720px; padding-block: clamp(40px, 7vw, 76px) clamp(48px, 8vw, 88px); }
+.etapa-lab .rotulo {
+  display: inline-flex;
+  align-items: center;
+  gap: .6em;
+  margin-block-end: 18px;
+  padding: 7px 14px;
+  border: 1px solid #ffffff1c;
+  border-radius: 100px;
+  background: #ffffff08;
+  color: #d3d8df;
+  font: 500 .72rem/1.2 var(--mono);
+  letter-spacing: .12em;
+}
+.etapa-lab .rotulo .icone { color: var(--verde); font-size: 1.2em; }
+.etapa-lab h1 {
+  max-width: 14ch;
+  font-size: clamp(2.6rem, 6.4vw, 4.9rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -.05em;
+}
+.etapa-lab h1 em { font-style: normal; }
+.metal {
+  color: #c9cdd3;
+  background: linear-gradient(165deg, #fbfcfd 10%, #d6dbe0 43%, #a7a7a7 72%, #dadee3 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.etapa-lab .lead { color: var(--cinza); text-wrap: pretty; }
+
+/* Vídeo vertical */
+.etapa-lab .player.vertical {
+  width: min(100%, 360px);
+  margin-top: 30px;
+  border-color: #474747;
+  border-radius: 30px;
+  background: radial-gradient(ellipse at 50% 95%, #2e2e2e, transparent 85%), #0e0e0e;
+  box-shadow: 0 30px 80px -24px #000, inset 0 1px 0 #ffffff12;
+}
+.etapa-lab .capa small { color: #d1d5db; }
+.etapa-lab .play { border-color: #ffffff59; background: #ffffff0d; backdrop-filter: blur(6px); }
+
+/* Botões no padrão da página de vendas */
+.etapa-lab .botao {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  min-height: 60px;
+  gap: 10px;
+  padding: 14px clamp(24px, 5vw, 40px);
+  border-radius: 30px;
+  font-size: clamp(.86rem, 2.6vw, 1rem);
+  text-transform: uppercase;
+  letter-spacing: -.01em;
+  transition: scale .24s var(--ez), box-shadow .3s ease, border-color .3s;
+}
+.etapa-lab .principal, .etapa-lab .botao[aria-disabled="true"].principal {
+  width: min(100%, 440px);
+  border-color: #fff;
+  background: #fff linear-gradient(160deg, #fff 9%, #f5f6f8 60%, #dfe3e9);
+  color: #101010;
+  box-shadow: inset 0 1px 9px #fff, 0 0 22px #e6ebf52c;
+}
+.etapa-lab .secundario, .etapa-lab .botao[aria-disabled="true"].secundario {
+  border-color: #434343;
+  background: linear-gradient(145deg, #212121, #151515 85%);
+  color: var(--branco);
+  box-shadow: inset 0 1px 0 #ffffff12;
+}
+.etapa-lab .secundario .icone { color: var(--verde); font-size: 1.1em; }
+.etapa-lab .botao[aria-disabled="true"] { cursor: default; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .etapa-lab a.principal:hover { scale: 1.025; box-shadow: inset 0 1px 9px #fff, 0 0 0 1px #ffffff80, 0 0 14px #ffffff57, 0 0 34px #e6ebf53b; }
+  .etapa-lab a.secundario:hover { scale: 1.02; border-color: #727272; }
+}
+.etapa-lab a.botao:active { scale: .985; }
+@media (prefers-reduced-motion: no-preference) {
+  .etapa-lab .principal::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 35%, #ffffffd9 50%, transparent 65%);
+    translate: -130% 0;
+    animation: brilho-botao 6.5s 2s cubic-bezier(.33, 1, .68, 1) infinite;
+  }
+}
+@keyframes brilho-botao {
+  0%, 72% { translate: -130% 0; }
+  88%, 100% { translate: 130% 0; }
+}
+
+/* Decisão: preço, aceitar, recusar */
+.etapa-lab .decisao { margin-top: 30px; gap: 12px; }
+.etapa-lab .preco { font: 600 clamp(1.6rem, 4vw, 2.2rem)/1.1 "Geist", sans-serif; letter-spacing: -.04em; }
+.etapa-lab .recusar {
+  color: #a3a3a3;
+  font-size: .88rem;
+  text-decoration: underline;
+  text-decoration-color: #ffffff33;
+  text-underline-offset: 4px;
+  transition: color .25s, text-decoration-color .25s;
+}
+.etapa-lab a.recusar:hover { color: var(--branco); text-decoration-color: #ffffff80; }
+.etapa-lab small { color: #868686; font-size: .78rem; }
+
+/* Painéis */
+.etapa-lab .painel {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid #3a3a3a;
+  border-radius: 30px;
+  padding: clamp(22px, 4.5vw, 38px);
+  background: linear-gradient(135deg, #1a1a1a, var(--papel) 75%);
+  box-shadow: inset 0 1px 0 #ffffff12, 0 24px 60px -30px #000;
+}
+.etapa-lab .painel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(120% 70% at 50% 0%, #ffffff0d, transparent 62%);
+}
+.etapa-lab .decisao.painel { width: 100%; margin-inline: auto; }
+.etapa-lab .decisao h2, .etapa-lab .pagamento h2 {
+  font-size: clamp(1.4rem, 3.4vw, 1.9rem);
+  font-weight: 500;
+  letter-spacing: -.04em;
+  line-height: 1.15;
+}
+.etapa-lab .pagamento { width: 100%; margin-top: 34px; }
+.etapa-lab .pagamento p { color: var(--cinza); text-wrap: balance; }
+.etapa-lab .pagamento .acoes { gap: 10px; }
+.etapa-lab .pagamento .acoes > * { flex: 1 1 180px; }
+
+/* Downsell: texto */
+.etapa-lab .downsell .texto p + p { margin-top: 14px; }
+
+/* Rodapé igual ao da página de vendas */
+.rodape-lab { margin-top: auto; background: #161616; }
+.rodape-lab .casca {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: min(1192px, calc(100% - 40px));
+  margin-inline: auto;
+  padding: 34px 0 40px;
+  color: var(--cinza);
+  text-align: center;
+  font: 400 .75rem / 1.65 var(--mono);
+  letter-spacing: .045em;
+}
+.rodape-lab img { display: block; width: 120px; height: auto; }
+.rodape-texto p { color: inherit; }
+.rodape-texto p + p { margin-top: 5px; }
+
+/* Entrada suave, como no Dollar Machine */
+@media (prefers-reduced-motion: no-preference) {
+  .etapa-lab .pos-compra > *, .etapa-lab .pos-compra > section > * {
+    animation: subir-lab .95s var(--ez) backwards;
+  }
+  .etapa-lab .pos-compra > :nth-child(2), .etapa-lab .pos-compra > section > :nth-child(2) { animation-delay: 70ms; }
+  .etapa-lab .pos-compra > :nth-child(3), .etapa-lab .pos-compra > section > :nth-child(3) { animation-delay: 140ms; }
+  .etapa-lab .pos-compra > :nth-child(4) { animation-delay: 210ms; }
+  .etapa-lab .pos-compra > :nth-child(n + 5) { animation-delay: 280ms; }
+  html:has(.etapa-lab) { scroll-behavior: smooth; }
+}
+@keyframes subir-lab {
+  from { opacity: 0; translate: 0 18px; filter: blur(6px); }
+  to { opacity: 1; translate: 0 0; filter: blur(0); }
+}
+
+@media (max-width: 640px) {
+  .etapa-lab .pos-compra { padding-top: 34px; }
+  .etapa-lab .player.vertical { width: min(100%, 320px); }
+  .etapa-lab .pagamento .acoes > * { flex-basis: 100%; }
+}
+
+/* Ícones em branco */
+.etapa-lab .rotulo .icone, .etapa-lab .secundario .icone { color: var(--branco); }

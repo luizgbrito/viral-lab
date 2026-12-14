@@ -1,0 +1,883 @@
+/* Upsells do Viral LAB
+   Estrutura: aviso + VSL (referência FCC) e botões + troca de pagamento (padrão SCD).
+   Visual: preto e branco cromado, verde lima da marca nos detalhes. */
+@font-face { font-family: "Geist"; src: url("fonts/Geist-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("fonts/Geist-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("fonts/Geist-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("fonts/Geist-ExtraBold.ttf") format("truetype"); font-weight: 800; font-display: swap; }
+
+:root {
+  --fundo: #0a0a0a;
+  --branco: #f5f6f7;
+  --cinza: #bababa;
+  --cinza-2: #868686;
+  --linha: #272727;
+  --verde: #16d97c;
+  --verde-escuro: #0fb365;
+  --vermelho: #d8312f;
+  --ez: cubic-bezier(.16, 1, .3, 1);
+  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Geist", system-ui, -apple-system, sans-serif;
+  color: var(--branco);
+  background:
+    radial-gradient(at 20% 80%, #ffffff0a 1px, transparent 0) 0 0 / 2px 2px,
+    radial-gradient(ellipse 640px 560px at 50% 120px, #242424 0%, transparent 75%),
+    radial-gradient(ellipse 700px 600px at 100% 95%, #181818 0%, transparent 85%),
+    var(--fundo);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+::selection { background: #c5c5c5; color: #0a0a0a; }
+a { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--verde); outline-offset: 4px; }
+
+/* ============ ESTRUTURA ============ */
+.pagina {
+  position: relative;
+  isolation: isolate;
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: clamp(34px, 6vh, 56px) 20px 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ============ FUNDO ============ */
+/* Fundo idêntico ao da abertura da página de vendas (vendas.css):
+   desktop = arte de Reels com os números; celular = grade + 3 selos de visualização */
+.cenario-reels {
+  position: absolute;
+  inset: 0 calc(50% - 50vw) auto;
+  height: min(1000px, 125vh);
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: #101010;
+  -webkit-mask-image: linear-gradient(to top, transparent, #0006 14%, #000d 33%, #000 57%);
+  mask-image: linear-gradient(to top, transparent, #0006 14%, #000d 33%, #000 57%);
+}
+.cenario-reels::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, #0a0a0a, #0a0a0a73 18%, #0a0a0a22 33%, transparent 53%);
+}
+.arte-reels {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: max(100%, 1110px);
+  aspect-ratio: 8 / 5;
+  transform: translateX(-50%);
+  background: url("imagens/hero-fcc-adaptada.webp") center top / 100% auto no-repeat;
+  container-type: inline-size;
+}
+.dado-cenario {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  color: #f8f8f8;
+  font: 750 clamp(.62rem, 1.15cqw, 1.4rem)/1 "Geist", sans-serif;
+  opacity: var(--opacidade, .72);
+  letter-spacing: -.035em;
+  white-space: nowrap;
+  text-shadow: 0 0 3px #000b;
+  transform: translate(-50%, -50%) rotate(var(--angulo));
+}
+.dado-reel { --x: 21.8%; --y: 22%; --angulo: -7deg; }
+.dado-painel { --x: 79%; --y: 30.5%; --angulo: 6deg; }
+.dado-periodo { --x: 96.2%; --y: 43%; --angulo: 6deg; --opacidade: .5; font-size: .83cqw; }
+.dado-distante { --x: 7.4%; --y: 58.65%; --angulo: -7deg; --opacidade: .5; font-size: .83cqw; }
+.dado-repetido { --x: 82.85%; --y: 59.15%; --angulo: -4deg; }
+.dado-inferior { --x: 23.3%; --y: 68.95%; --angulo: -7deg; }
+.dado-mobile { display: none; }
+@media (max-width: 600px) {
+  .pagina { padding-top: 76px !important; }
+  .cenario-reels {
+    background-image:
+      linear-gradient(#ffffff0b 1px, transparent 1px),
+      linear-gradient(90deg, #ffffff0b 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .arte-reels { display: none; }
+  .dado-mobile {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 9px;
+    border: 1px solid #ffffff3b;
+    border-radius: 100px;
+    background: linear-gradient(145deg, #454545, #141414 92%);
+    color: #eee;
+    font: 650 .74rem/1 "Geist", sans-serif;
+    opacity: .84;
+    white-space: nowrap;
+  }
+  .dado-mobile-esq { left: 7%; top: 18px; rotate: -9deg; }
+  .dado-mobile-meio { left: 50%; top: 31px; transform: translateX(-50%); rotate: -4deg; animation-delay: -4.2s; }
+  .dado-mobile-dir { right: 7%; top: 14px; rotate: 9deg; animation-delay: -3s; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cenario-reels { animation: aparecer 1.22s ease-out both; }
+  .dado-mobile { animation: flutuar-dado 6s ease-in-out infinite alternate; }
+}
+@keyframes flutuar-dado { from { translate: 0 0; } to { translate: 0 -7px; } }
+
+/* ============ AVISO ============ */
+.aviso { text-align: center; max-width: 640px; }
+.aviso-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px 6px 10px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #1fdc84, #0ea862);
+  color: #fff;
+  font: 800 clamp(1.05rem, 3.6vw, 1.3rem)/1.1 "Geist", sans-serif;
+  letter-spacing: -.01em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 2px #0a5a3466;
+  box-shadow: 0 10px 30px -10px #16d97c80, inset 0 1px 0 #ffffff59;
+}
+.aviso-chip svg { width: 1.15em; height: 1.15em; filter: drop-shadow(0 1px 1px #0a5a3466); }
+.faixa .ico {
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: #0ea862;
+  box-shadow: 0 2px 8px #0a5a3459;
+}
+.faixa .ico svg { width: 17px; height: 17px; }
+.aviso h1 {
+  margin-top: 12px;
+  font: 700 clamp(1.65rem, 5.4vw, 2.55rem)/1.08 "Geist", sans-serif;
+  letter-spacing: -.035em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  background: linear-gradient(170deg, #fff 30%, #d5d9df 70%, #b1b1b1);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.aviso .sub {
+  margin: 16px auto 0;
+  max-width: 34ch;
+  color: var(--cinza);
+  font: 500 clamp(.98rem, 2.7vw, 1.12rem)/1.45 "Geist", sans-serif;
+  text-wrap: balance;
+}
+.aviso .sub strong { color: var(--branco); font-weight: 600; }
+
+/* ============ VÍDEO ============ */
+.video {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  margin: 26px auto 0;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid #454545;
+  background: radial-gradient(ellipse at 50% 95%, #2e2e2e, transparent 85%), #0e0e0e;
+  box-shadow: 0 34px 80px -28px #000, 0 0 0 6px #ffffff06, inset 0 1px 0 #ffffff12;
+}
+.video vturb-smartplayer { display: block; width: 100%; }
+.video-placeholder {
+  aspect-ratio: 9 / 16;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  color: #d1d5db;
+  font-size: .9rem;
+}
+.play {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-content: center;
+  border: 1px solid #ffffff59;
+  border-radius: 50%;
+  background: #ffffff0d;
+}
+.play::after { content: ""; margin-left: 4px; border-block: 8px solid transparent; border-left: 13px solid var(--branco); }
+
+/* ============ BOTÕES (padrão SCD) ============ */
+.esconder { display: none !important; }
+.cta-wrap, .decline { width: 100%; display: flex; justify-content: center; }
+.cta-wrap { margin-top: 28px; }
+.decline { margin-top: 14px; }
+.cta, .decline a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 520px);
+  padding: 0 clamp(20px, 4vw, 34px);
+  border-radius: 16px;
+  text-align: center;
+  text-decoration: none;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: scale .2s var(--ez), filter .2s;
+}
+.cta {
+  --pulso: #16d97c8c;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  min-height: 70px;
+  color: #fff;
+  text-shadow: 0 1px 2px #0a5a3473;
+  font: 800 clamp(1.02rem, 3.8vw, 1.25rem)/1.2 "Geist", sans-serif;
+  letter-spacing: -.01em;
+  background: linear-gradient(180deg, #2be18c 0%, #16c472 50%, #0ea862 100%);
+  box-shadow: 0 16px 34px -12px #16d97c80, inset 0 1px 0 #ffffffb3, inset 0 -2px 0 #00000014;
+  animation: pulso-cta 1.7s cubic-bezier(.4, 0, .6, 1) infinite;
+}
+.cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 35%, #ffffffcc 50%, transparent 65%);
+  translate: -130% 0;
+  animation: brilho 5.5s 1.5s cubic-bezier(.33, 1, .68, 1) infinite;
+}
+.decline a {
+  min-height: 60px;
+  color: #fff;
+  font: 700 clamp(.9rem, 3.2vw, 1.05rem)/1.2 "Geist", sans-serif;
+  background: linear-gradient(180deg, #e4433f, var(--vermelho) 55%, #b82623);
+  box-shadow: 0 12px 26px -14px #d8312fa6, inset 0 1px 0 #ffffff33;
+}
+@media (hover: hover) {
+  .cta:hover, .decline a:hover { scale: 1.02; filter: brightness(1.04); }
+}
+.cta:active, .decline a:active { scale: .985; }
+@keyframes pulso-cta {
+  0% { box-shadow: 0 16px 34px -12px #16d97c80, inset 0 1px 0 #ffffffb3, 0 0 0 0 var(--pulso); }
+  70% { box-shadow: 0 16px 34px -12px #16d97c80, inset 0 1px 0 #ffffffb3, 0 0 0 20px #16d97c00; }
+  100% { box-shadow: 0 16px 34px -12px #16d97c80, inset 0 1px 0 #ffffffb3, 0 0 0 0 #16d97c00; }
+}
+@keyframes brilho {
+  0%, 70% { translate: -130% 0; }
+  88%, 100% { translate: 130% 0; }
+}
+
+/* ============ TROCAR MEIO DE PAGAMENTO (padrão SCD) ============ */
+.pay-section {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 620px;
+  margin: 52px auto 0;
+  padding: 32px clamp(20px, 5vw, 32px) 32px;
+  border: 1px solid #303030;
+  border-radius: 24px;
+  background: linear-gradient(140deg, #1a1a1a, #101010 75%);
+  box-shadow: inset 0 1px 0 #ffffff10, 0 30px 60px -34px #000;
+  text-align: center;
+}
+.pay-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(110% 60% at 50% 0%, #ffffff0c, transparent 60%);
+}
+.pay-section h2 {
+  margin-bottom: 20px;
+  font: 600 clamp(1.25rem, 4.4vw, 1.6rem)/1.2 "Geist", sans-serif;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+.pay-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 460px;
+  margin: 0 auto 26px;
+  text-align: left;
+}
+.pay-list li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  color: var(--cinza);
+  font-size: clamp(.92rem, 3.4vw, 1rem);
+  line-height: 1.45;
+}
+.pay-list .num {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin-top: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid #16d97c55;
+  border-radius: 50%;
+  background: #16d97c17;
+  color: var(--verde);
+  font: 600 .78rem/1 var(--mono);
+}
+.pay-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 460px);
+  min-height: 58px;
+  padding: 0 clamp(18px, 4vw, 30px);
+  border: 1px solid #fff;
+  border-radius: 100px;
+  background: #fff linear-gradient(160deg, #fff 9%, #f2f4f7 60%, #d9dee5);
+  color: #101010;
+  font: 700 clamp(.8rem, 3.2vw, .95rem)/1.2 "Geist", sans-serif;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: inset 0 1px 8px #fff, 0 0 22px #e6ebf526;
+  transition: scale .2s var(--ez), box-shadow .3s;
+}
+@media (hover: hover) {
+  .pay-btn:hover { scale: 1.015; box-shadow: inset 0 1px 8px #fff, 0 0 0 1px #ffffff80, 0 0 30px #e6ebf540; }
+}
+.pay-btn:active { scale: .985; }
+
+/* ============ RODAPÉ ============ */
+.rodape {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 34px 20px 40px;
+  background: #121212;
+  border-top: 1px solid #ffffff0f;
+  color: var(--cinza-2);
+  text-align: center;
+  font: 400 .74rem/1.6 var(--mono);
+  letter-spacing: .045em;
+}
+.rodape img { width: 110px; height: auto; margin-bottom: 12px; }
+
+/* ============ ENTRADAS ============ */
+@media (prefers-reduced-motion: no-preference) {
+  .aviso > * { animation: subir .9s var(--ez) backwards; }
+  .aviso h1 { animation-delay: 80ms; }
+  .aviso .sub { animation-delay: 160ms; }
+  .video { animation: subir 1s 220ms var(--ez) backwards; }
+  .revelado { animation: subir .9s var(--ez) backwards; }
+  .decline.revelado { animation-delay: 90ms; }
+  .pay-section.revelado { animation-delay: 180ms; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cta, .cta::after { animation: none; }
+}
+@keyframes subir { from { opacity: 0; translate: 0 18px; filter: blur(6px); } to { opacity: 1; translate: 0 0; filter: blur(0); } }
+@keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
+@keyframes flutuar { from { translate: 0 0; } to { translate: 0 -8px; } }
+
+/* ============ CELULAR ============ */
+@media (max-width: 600px) {
+  .pagina { padding: 28px 16px 52px; }
+  .video { max-width: min(340px, 100%); border-radius: 20px; }
+  .pay-section { margin-top: 40px; }
+  .pay-btn { letter-spacing: 0; padding-inline: 14px; font-size: .8rem; }
+  .decline a { padding-inline: 14px; font-size: .88rem; letter-spacing: -.01em; }
+}
+
+/* No desktop os números já vêm na arte de fundo */
+
+
+/* =====================================================================
+   FAIXA DO TOPO + DOWNSELLS (dez/2026)
+   ===================================================================== */
+@font-face { font-family: "Geist"; src: url("fonts/Geist-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+:root { --verde-claro: #4ff0a3; --cinza-2: #868686; }
+strong, b { color: var(--branco); font-weight: 600; }
+.hl {
+  color: #fff;
+  font-weight: 600;
+  background: linear-gradient(transparent 60%, #16d97c40 60%, #16d97c40 92%, transparent 92%);
+  padding-inline: 1px;
+}
+
+.faixa {
+  position: relative;
+  z-index: 5;
+  flex-shrink: 0;
+  padding: 12px 18px;
+  text-align: center;
+  color: #fff;
+  text-shadow: 0 1px 2px #0a5a3466;
+  background: linear-gradient(180deg, #1fdc84, #0ea862);
+  box-shadow: inset 0 1px 0 #ffffff59, 0 12px 30px -14px #16d97c80;
+}
+.faixa p {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 880px;
+  font: 700 clamp(.78rem, 2.6vw, .98rem)/1.3 "Geist", sans-serif;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.faixa.normal p { text-transform: none; font-weight: 600; }
+.faixa p { gap: 10px; }
+.faixa .ico { width: 28px; height: 28px; }
+
+/* Upsell sem o chip: headline direto */
+.aviso h1.normal { text-transform: none; letter-spacing: -.04em; }
+
+/* ---------- Hero com foto (downsells 1 e 2) ---------- */
+.hero { position: relative; isolation: isolate; width: 100%; overflow: hidden; }
+.hero-foto {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: min(50%, 620px);
+  background: url("imagens/jube-retrato.webp") center 15% / cover no-repeat;
+  filter: grayscale(1) contrast(1.06) brightness(.82);
+  -webkit-mask-image: linear-gradient(to left, #000 30%, transparent 96%);
+  mask-image: linear-gradient(to left, #000 30%, transparent 96%);
+  opacity: .85;
+}
+.hero-dentro {
+  width: min(1120px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: clamp(40px, 7vw, 84px) 0 clamp(30px, 5vw, 56px);
+}
+.carta { max-width: 600px; }
+.carta h1 {
+  font: 600 clamp(1.55rem, 4vw, 2.4rem)/1.15 "Geist", sans-serif;
+  letter-spacing: -.035em;
+  text-wrap: pretty;
+}
+.carta p {
+  margin-top: 18px;
+  color: var(--cinza);
+  font-size: clamp(1rem, 2.4vw, 1.1rem);
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+.carta p.centro { text-align: center; color: var(--branco); font-weight: 600; font-style: italic; }
+
+/* Etiqueta de preço (downsell 2) */
+.etiqueta {
+  position: relative;
+  width: min(100%, 290px);
+  margin: 0 0 32px;
+  padding: 30px 22px 22px;
+  border-radius: 20px;
+  text-align: center;
+  color: #111111;
+  background:
+    repeating-linear-gradient(113deg, #ffffff2b 0 1px, transparent 1px 4px),
+    linear-gradient(146deg, #f6f8fc, #dce2ea 58%, #c0c0c0);
+  box-shadow: inset 0 1px 12px #fff, 0 0 0 1px #16d97c40, 0 26px 60px -24px #000;
+  rotate: -2deg;
+}
+.etiqueta .furo {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: var(--fundo);
+  box-shadow: inset 0 1px 2px #000;
+}
+.etiqueta .t1 { font: 600 .95rem/1.2 "Geist", sans-serif; color: #2d2d2d; }
+.etiqueta .t2 { margin-top: 4px; font: 800 clamp(2.5rem, 8vw, 3.2rem)/1 "Geist", sans-serif; letter-spacing: -.05em; }
+.etiqueta .t3 { margin-top: 6px; font: 600 1rem/1.2 "Geist", sans-serif; }
+.etiqueta .t4 { margin-top: 8px; font: 500 .8rem/1.35 "Geist", sans-serif; color: #505050; }
+
+/* ---------- Bloco central ---------- */
+.bloco {
+  width: min(720px, calc(100% - 40px));
+  margin: 0 auto;
+  padding-top: clamp(30px, 5vw, 56px);
+  text-align: center;
+}
+.bloco h2 {
+  font: 600 clamp(1.5rem, 4.2vw, 2.3rem)/1.15 "Geist", sans-serif;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.bloco .lead {
+  max-width: 56ch;
+  margin: 16px auto 0;
+  color: var(--cinza);
+  font-size: clamp(1rem, 2.4vw, 1.1rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.nota-preco { margin-top: 18px; color: var(--cinza); font-size: .97rem; line-height: 1.5; }
+.nota-preco s { color: var(--cinza-2); }
+.nota-preco b { color: var(--verde); font-weight: 700; }
+
+.cartao {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid #303030;
+  border-radius: 24px;
+  background: linear-gradient(140deg, #1a1a1a, #101010 75%);
+  box-shadow: inset 0 1px 0 #ffffff10, 0 30px 60px -34px #000;
+}
+.cartao::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(110% 60% at 50% 0%, #ffffff0c, transparent 60%);
+}
+
+/* Garantia com selo (downsell 2) */
+.garantia {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: clamp(18px, 4vw, 34px);
+  width: min(760px, calc(100% - 40px));
+  margin: clamp(6px, 2vw, 16px) auto 0;
+  padding: clamp(22px, 4vw, 34px);
+}
+.selo {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  width: clamp(124px, 24vw, 150px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 25%, #ffffff40, transparent 55%),
+    conic-gradient(from 200deg, #e8ebef, #a2a2a2, #f4f6f8, #939393, #e8ebef);
+  color: #111111;
+  box-shadow: 0 0 0 6px #ffffff0a, 0 0 0 7px #16d97c66, 0 20px 40px -18px #000;
+  text-align: center;
+}
+.selo .pct { font: 800 clamp(1.7rem, 5vw, 2.1rem)/1 "Geist", sans-serif; letter-spacing: -.05em; }
+.selo .rz { margin-top: 4px; font: 700 .7rem/1 "Geist", sans-serif; letter-spacing: .08em; }
+.selo .dias { margin-top: 6px; padding-top: 6px; border-top: 1px solid #11111133; font: 600 .58rem/1.2 var(--mono); letter-spacing: .05em; }
+.garantia h2 { font: 600 clamp(1.2rem, 3.4vw, 1.55rem)/1.2 "Geist", sans-serif; letter-spacing: -.03em; }
+.garantia p { margin-top: 10px; color: var(--cinza); line-height: 1.55; }
+
+/* Card de preço */
+.card-preco { width: min(620px, 100%); margin: 30px auto 0; padding: clamp(24px, 5vw, 40px); }
+.card-preco .total { color: var(--cinza); font-size: 1rem; }
+.card-preco .total s { color: var(--cinza-2); }
+.card-preco .rotulo { margin-top: 10px; color: var(--branco); font: 500 1rem/1.3 "Geist", sans-serif; }
+.card-preco .parcela { margin-top: 12px; color: var(--cinza); font: 600 clamp(1.1rem, 3vw, 1.3rem)/1 "Geist", sans-serif; }
+.card-preco .parcela b {
+  display: inline-block;
+  margin-left: 4px;
+  font: 800 clamp(2.7rem, 10vw, 4rem)/1 "Geist", sans-serif;
+  letter-spacing: -.05em;
+  vertical-align: -.12em;
+  background: linear-gradient(170deg, #fff 30%, #d5d9df 70%, #b1b1b1);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.card-preco .vista { margin-top: 10px; color: var(--cinza); font-size: 1rem; }
+.card-preco .cta-wrap { margin-top: 26px; }
+.card-preco .pay-section { margin-top: 30px; background: #0e0e0e; box-shadow: none; }
+
+/* ---------- Downsell 3 ---------- */
+.d3-topo { width: min(780px, calc(100% - 40px)); margin: 0 auto; padding-top: clamp(40px, 7vw, 76px); text-align: center; }
+.d3-topo h1 { font: 700 clamp(1.65rem, 5vw, 2.75rem)/1.1 "Geist", sans-serif; letter-spacing: -.04em; text-wrap: balance; }
+.d3-topo .escassez { max-width: 46ch; margin: 18px auto 0; color: var(--cinza); font-size: clamp(1rem, 2.5vw, 1.12rem); line-height: 1.55; text-wrap: balance; }
+.carta-d3 { width: min(680px, calc(100% - 40px)); margin: clamp(28px, 5vw, 44px) auto 0; padding: clamp(22px, 5vw, 40px); }
+.carta-d3 p { color: var(--cinza); font-size: clamp(1rem, 2.4vw, 1.07rem); line-height: 1.66; text-wrap: pretty; }
+.carta-d3 p + p { margin-top: 16px; }
+.ancoragem { width: min(680px, calc(100% - 40px)); margin: clamp(36px, 6vw, 56px) auto 0; text-align: center; }
+.ancoragem .velho { display: block; color: var(--cinza-2); font: 600 clamp(1.25rem, 4vw, 1.75rem)/1.25 "Geist", sans-serif; letter-spacing: -.03em; }
+.ancoragem .velho s { text-decoration-thickness: 2px; text-decoration-color: var(--vermelho); }
+.ancoragem .velho + .velho { font-size: clamp(1.05rem, 3.2vw, 1.4rem); }
+.ancoragem .nota { max-width: 52ch; margin: 18px auto 0; color: var(--cinza); line-height: 1.6; text-wrap: pretty; }
+.cta-col { display: flex; flex-direction: column; align-items: center; }
+.cta-nota { display: inline-flex; align-items: center; gap: 7px; margin-top: 14px; color: var(--cinza); font-size: .88rem; }
+.cta-nota svg { width: 16px; height: 16px; color: var(--verde); }
+.recebe { width: min(760px, calc(100% - 40px)); margin: clamp(44px, 7vw, 72px) auto 0; }
+.recebe > h2 { text-align: center; font: 600 clamp(1.5rem, 4vw, 2.2rem)/1.15 "Geist", sans-serif; letter-spacing: -.035em; }
+.recebe-lista { display: grid; gap: 12px; margin-top: 26px; }
+.item-recebe { display: grid; grid-template-columns: auto 1fr; gap: 16px; padding: clamp(18px, 3.5vw, 26px); }
+.item-recebe .ic {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #16d97c4d;
+  border-radius: 14px;
+  background: #16d97c14;
+  color: var(--verde);
+}
+.item-recebe .ic svg { width: 21px; height: 21px; }
+.item-recebe .t { font: 600 clamp(1.02rem, 2.6vw, 1.14rem)/1.3 "Geist", sans-serif; letter-spacing: -.02em; }
+.item-recebe .t span { color: var(--verde); }
+.item-recebe .d { margin-top: 6px; color: var(--cinza); font-size: .97rem; line-height: 1.55; }
+.garantia-d3 { width: min(620px, calc(100% - 40px)); margin: clamp(36px, 6vw, 56px) auto 0; padding: clamp(24px, 5vw, 36px); text-align: center; }
+.badge {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 14px;
+  border: 1px solid #16d97c55;
+  border-radius: 50%;
+  background: #16d97c17;
+  color: var(--verde);
+}
+.badge svg { width: 26px; height: 26px; }
+.garantia-d3 h3 { font: 600 clamp(1.2rem, 3.4vw, 1.5rem)/1.2 "Geist", sans-serif; letter-spacing: -.03em; }
+.garantia-d3 p { margin-top: 10px; color: var(--cinza); line-height: 1.55; }
+.resumo { width: min(680px, calc(100% - 40px)); margin: clamp(36px, 6vw, 56px) auto 0; padding: clamp(24px, 5vw, 40px); text-align: center; }
+.resumo h2 { font: 600 clamp(1.4rem, 4vw, 2rem)/1.15 "Geist", sans-serif; letter-spacing: -.035em; text-wrap: balance; }
+.resumo-lista { list-style: none; display: grid; gap: 11px; margin-top: 24px; text-align: left; }
+.resumo-lista li { display: flex; gap: 11px; align-items: flex-start; color: var(--cinza); line-height: 1.45; }
+.resumo-lista li::before {
+  content: "";
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.4l2.6 2.5L12 5.6' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 13px no-repeat,
+    var(--verde);
+}
+.resumo .card-preco { width: 100%; margin-top: 26px; padding: 26px 0 0; border-top: 1px dashed #404040; }
+.d3-fim { width: min(680px, calc(100% - 40px)); margin: 0 auto; }
+
+.pagina-carta { flex: 1 0 auto; width: 100%; padding-bottom: 64px; }
+
+/* Entrada ao rolar */
+@media (prefers-reduced-motion: no-preference) {
+  .carta > *, .d3-topo > * { animation: subir .9s var(--ez) backwards; }
+  .carta > :nth-child(2), .d3-topo > :nth-child(2) { animation-delay: 90ms; }
+  .carta > :nth-child(n + 3) { animation-delay: 170ms; }
+  .hero-foto { animation: aparecer 1.4s ease-out backwards; }
+  .rv { opacity: 0; translate: 0 22px; filter: blur(6px); transition: opacity .9s var(--ez), translate .9s var(--ez), filter .9s var(--ez); }
+  .rv.in { opacity: 1; translate: 0 0; filter: blur(0); }
+}
+
+@media (max-width: 760px) {
+  .hero-foto {
+    inset: 0 0 auto;
+    width: 100%;
+    height: 400px;
+    background-position: center 12%;
+    -webkit-mask-image: linear-gradient(to bottom, #000 25%, transparent 95%);
+    mask-image: linear-gradient(to bottom, #000 25%, transparent 95%);
+    opacity: .5;
+  }
+  .hero-dentro { padding-top: 230px; }
+  .hero-dentro.com-etiqueta { padding-top: 120px; }
+  .etiqueta { margin-inline: auto; }
+  .garantia { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+}
+@media (max-width: 600px) {
+  .hero-dentro, .bloco, .garantia, .carta-d3, .recebe, .garantia-d3, .resumo, .d3-topo, .ancoragem, .d3-fim { width: calc(100% - 32px); }
+  .item-recebe { grid-template-columns: 1fr; gap: 12px; }
+  .card-preco { padding-inline: 18px; }
+  .resumo .card-preco { padding-inline: 0; }
+}
+
+/* Selo de garantia (imagem) */
+.selo-img { display: block; width: clamp(130px, 24vw, 170px); height: auto; filter: drop-shadow(0 18px 30px #000c); }
+.garantia-d3 .selo-img { width: 120px; margin: 0 auto 14px; }
+.cta-nota .selo-mini { width: 26px; height: 26px; }
+.selo-bloco { display: grid; justify-items: center; gap: 10px; }
+.selo-legenda { padding: 5px 12px; border-radius: 100px; background: linear-gradient(180deg, #1fdc84, #0ea862); color: #fff; font: 700 .72rem/1 "Geist", sans-serif; letter-spacing: .08em; text-transform: uppercase; text-shadow: 0 1px 2px #0a5a3466; }
+
+/* =====================================================================
+   MENOS VERDE (dez/2026): verde só em detalhe; peças grandes em cromado
+   ===================================================================== */
+.sub-nota { max-width: 44ch; margin: 10px auto 0; color: var(--cinza-2); font-size: clamp(.86rem, 2.4vw, .95rem); line-height: 1.5; text-wrap: balance; }
+
+/* Selo "Atenção:" grafite, só o ícone em verde */
+.aviso-chip {
+  background: linear-gradient(180deg, #272727, #161616);
+  border: 1px solid #ffffff1f;
+  color: #fff;
+  text-shadow: none;
+  box-shadow: 0 10px 30px -12px #000, inset 0 1px 0 #ffffff1a;
+}
+.aviso-chip svg { color: var(--verde); filter: none; }
+
+/* Botão de compra cromado (texto escuro) */
+.cta {
+  --pulso: #ffffff59;
+  color: #0c0c0c;
+  text-shadow: none;
+  background: linear-gradient(170deg, #ffffff 8%, #e9ecf0 45%, #cacaca 100%);
+  box-shadow: 0 16px 34px -14px #ffffff40, inset 0 1px 0 #fff, inset 0 -2px 0 #0000001f;
+  animation-name: pulso-cromado;
+}
+.cta::after { background: linear-gradient(110deg, transparent 35%, #ffffffe6 50%, transparent 65%); }
+@keyframes pulso-cromado {
+  0% { box-shadow: 0 16px 34px -14px #ffffff40, inset 0 1px 0 #fff, 0 0 0 0 var(--pulso); }
+  70% { box-shadow: 0 16px 34px -14px #ffffff40, inset 0 1px 0 #fff, 0 0 0 18px #ffffff00; }
+  100% { box-shadow: 0 16px 34px -14px #ffffff40, inset 0 1px 0 #fff, 0 0 0 0 #ffffff00; }
+}
+
+/* Faixa dos downsells em grafite, ícone verde */
+.faixa {
+  color: #fff;
+  text-shadow: none;
+  background: linear-gradient(180deg, #222222, #141414);
+  border-bottom: 1px solid #ffffff14;
+  box-shadow: 0 12px 30px -16px #000;
+}
+.faixa .ico { background: #16d97c1a; border: 1px solid #16d97c59; color: var(--verde); box-shadow: none; }
+
+/* Destaques do texto: sublinhado prata, não verde */
+.hl { background: linear-gradient(transparent 62%, #ffffff24 62%, #ffffff24 92%, transparent 92%); }
+
+/* Checks do resumo: contorno verde, sem preenchimento */
+.resumo-lista li::before {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.4l2.6 2.5L12 5.6' fill='none' stroke='%2316d97c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 13px no-repeat,
+    #16d97c14;
+  box-shadow: inset 0 0 0 1px #16d97c59;
+}
+
+/* Legenda do selo em prata */
+.selo-legenda { background: #ffffff0f; border: 1px solid #ffffff2e; color: #e6e8eb; text-shadow: none; }
+
+/* Botão SIM no verde do SCD (#2ee02e → #21b821 → #169016), texto branco */
+.cta {
+  --pulso: rgba(46, 224, 46, .5);
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .22);
+  background: linear-gradient(180deg, #2ee02e 0%, #21b821 55%, #169016 100%);
+  box-shadow: 0 14px 30px -10px rgba(33, 184, 33, .55), inset 0 1px 0 rgba(255, 255, 255, .25);
+  animation-name: pulso-scd;
+}
+.cta::after { background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .45) 50%, transparent 65%); }
+@keyframes pulso-scd {
+  0% { box-shadow: 0 14px 30px -10px rgba(33, 184, 33, .55), 0 0 0 0 var(--pulso); }
+  70% { box-shadow: 0 14px 30px -10px rgba(33, 184, 33, .55), 0 0 0 22px rgba(46, 224, 46, 0); }
+  100% { box-shadow: 0 14px 30px -10px rgba(33, 184, 33, .55), 0 0 0 0 rgba(46, 224, 46, 0); }
+}
+
+/* =====================================================================
+   PÁGINA DE OBRIGADO (modelo scd-obg-nova)
+   ===================================================================== */
+.obg { gap: 0; }
+.obg-topo { display: flex; flex-direction: column; align-items: center; }
+.obg-check {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 18px;
+  border: 1px solid #16d97c59;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 30%, #16d97c2e, #16d97c0d 70%);
+  color: var(--verde);
+  box-shadow: 0 0 0 8px #16d97c0a, 0 18px 40px -18px #16d97c80;
+}
+.obg-check svg { width: 28px; height: 28px; }
+.obg-topo h1 { margin-top: 16px; }
+.obg-card {
+  width: 100%;
+  max-width: 640px;
+  margin-top: 28px;
+  padding: clamp(24px, 5vw, 36px);
+}
+.obg-topo + .obg-card { margin-top: 40px; }
+.obg-cabeca { display: flex; align-items: center; gap: 14px; }
+.obg-ico {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff1f;
+  border-radius: 14px;
+  background: linear-gradient(150deg, #272727, #151515);
+  color: var(--verde);
+}
+.obg-ico svg { width: 21px; height: 21px; }
+.obg-cabeca h2 { font: 600 clamp(1.25rem, 4vw, 1.55rem)/1.2 "Geist", sans-serif; letter-spacing: -.03em; }
+.obg-intro { margin-top: 16px; color: var(--cinza); line-height: 1.6; }
+.obg-passos { max-width: none; margin: 20px 0 0; }
+.obg-dica {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-top: 22px;
+  padding: 14px 16px;
+  border: 1px solid #ffffff14;
+  border-radius: 14px;
+  background: #ffffff08;
+  color: var(--cinza);
+  font-size: .94rem;
+  line-height: 1.5;
+}
+.obg-dica svg { flex: none; width: 20px; height: 20px; margin-top: 1px; color: var(--cinza); }
+.obg-card .cta-wrap { margin-top: 24px; }
+.obg-cta { animation: none; min-height: 62px; }
+.obg-temas { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 24px; }
+.obg-temas li {
+  padding: 7px 13px;
+  border: 1px solid #ffffff1c;
+  border-radius: 100px;
+  background: #ffffff08;
+  color: #d9dce1;
+  font-size: .88rem;
+}
+.obg-suporte { gap: 10px; width: 100%; max-width: none; }
+.obg-suporte .icone { font-size: 1.15em; color: #1faf5a; }
+.obg-fim { width: 100%; max-width: 640px; margin-top: clamp(48px, 8vw, 72px); text-align: center; }
+.obg-fim h2 { font: 600 clamp(1.5rem, 4.4vw, 2.2rem)/1.15 "Geist", sans-serif; letter-spacing: -.035em; text-wrap: balance; }
+.obg-fim p { margin-top: 16px; color: var(--cinza); line-height: 1.65; text-wrap: pretty; }
+.obg-fim .obg-citacao {
+  margin: 22px auto 0;
+  padding: 18px 20px;
+  max-width: 52ch;
+  border-left: 2px solid var(--verde);
+  border-radius: 0 14px 14px 0;
+  background: linear-gradient(90deg, #ffffff0a, transparent);
+  color: var(--branco);
+  font-size: clamp(1.02rem, 2.6vw, 1.12rem);
+  font-style: italic;
+  text-align: left;
+}
+.obg-assina { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 26px; color: var(--cinza-2); font-size: .95rem; }
+.obg-assina img { width: clamp(160px, 30vw, 220px); height: auto; }
+@media (max-width: 600px) {
+  .obg-cabeca h2 { font-size: 1.2rem; }
+}
+
+/* Ícones em branco (o verde fica só nos botões e destaques de texto) */
+.cta-nota svg, .aviso-chip svg, .obg-ico { color: var(--branco); }
+.resumo-lista li::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.4l2.6 2.5L12 5.6' fill='none' stroke='%230b0c0e' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 13px no-repeat, var(--branco); }
+.pay-list .num, .item-recebe .ic { color: var(--branco); border-color: #ffffff33; background: #ffffff12; }
+.faixa .ico { color: var(--branco); background: #ffffff12; border-color: #ffffff33; }
+.obg-check { color: var(--branco); border-color: #ffffff40; background: radial-gradient(circle at 50% 30%, #ffffff24, #ffffff08 70%); box-shadow: 0 0 0 8px #ffffff08, 0 18px 40px -18px #000; }
+
+/* Fundo padrão: a mesma arte do desktop no celular, sem a grade (xadrez) */
+@media (max-width: 600px) {
+  .cenario-reels { background-image: none; }
+  .arte-reels { display: block; width: 138vw; }
+  .dado-mobile { display: none !important; }
+}

@@ -1164,3 +1164,4 @@ html:has(.modal-lab[open]) { overflow: hidden; }
 .abertura { padding-bottom: clamp(40px, 7vh, 72px); }
 .rodape-lab .casca { gap: 18px; padding: 44px 0 48px; }
 .rodape-lab img { width: 78px; height: 46px; }
+.rodape-lab .casca { font-size: .62rem; letter-spacing: .04em; }

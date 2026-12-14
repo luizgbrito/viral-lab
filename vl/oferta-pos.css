@@ -881,3 +881,20 @@ strong, b { color: var(--branco); font-weight: 600; }
   .arte-reels { display: block; width: 138vw; }
   .dado-mobile { display: none !important; }
 }
+
+/* Cor nos detalhes (14/12): verde do Viral LAB nos sinais positivos, âmbar no aviso */
+:root { --verde-vivo: #16d97c; --ambar: #ffb547; }
+.obg-check {
+  color: var(--verde-vivo);
+  border-color: #16d97c80;
+  background: radial-gradient(circle at 50% 30%, #16d97c33, #16d97c0d 70%);
+  box-shadow: 0 0 0 8px #16d97c12, 0 0 48px -6px #16d97c55, 0 18px 40px -18px #000;
+}
+.obg .aviso-chip { color: var(--verde-vivo); border-color: #16d97c59; background: #16d97c14; }
+.obg-ico { color: var(--verde-vivo); border-color: #16d97c40; background: #16d97c12; }
+.pay-list .num { color: var(--verde-vivo); border-color: #16d97c59; background: #16d97c14; }
+.item-recebe .ic { color: var(--verde-vivo); border-color: #16d97c40; background: #16d97c12; }
+.faixa .ico { color: var(--verde-vivo); border-color: #16d97c40; background: #16d97c12; }
+.cta-nota svg { color: var(--verde-vivo); }
+.aviso-chip svg { color: var(--ambar); }
+.dado-cenario .icone, .dado-cenario::before { color: var(--verde-vivo); }

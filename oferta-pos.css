@@ -980,3 +980,14 @@ strong, b { color: var(--branco); font-weight: 600; }
   background: linear-gradient(transparent 64%, #16d97c33 64%, #16d97c33 92%, transparent 92%);
 }
 .hl strong, strong .hl, .hl b { color: inherit; }
+
+/* Faixa mais fina: texto compacto e ícone pequeno na mesma linha */
+.faixa { padding: 8px 16px; }
+.faixa p { font-size: clamp(.74rem, 2.3vw, .88rem); line-height: 1.35; }
+.faixa .ico {
+  width: 18px; height: 18px;
+  margin: -4px 6px -4px 0;
+  vertical-align: -3px;
+  box-shadow: 0 1px 4px #0a5a3459;
+}
+.faixa .ico svg { width: 11px; height: 11px; }

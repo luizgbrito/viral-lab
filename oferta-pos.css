@@ -951,3 +951,32 @@ strong, b { color: var(--branco); font-weight: 600; }
       radial-gradient(ellipse 90% 80% at 50% 30%, transparent 55%, #0a0a0a66 100%);
   }
 }
+
+/* Faixa do topo em verde, texto branco e ícone colado no texto (14/12) */
+.faixa {
+  color: #fff;
+  text-shadow: 0 1px 2px #0a5a3473;
+  background: linear-gradient(180deg, #1fdc84, #0ea862);
+  border-bottom: 0;
+  box-shadow: inset 0 1px 0 #ffffff59, 0 12px 30px -14px #16d97c80;
+}
+.faixa p { display: block; max-width: 760px; margin-inline: auto; text-wrap: balance; }
+.faixa .ico {
+  display: inline-grid;
+  vertical-align: -.45em;
+  width: 26px; height: 26px;
+  margin-right: 8px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #0ea862 !important;
+  box-shadow: 0 2px 8px #0a5a3459;
+}
+.faixa .ico svg { width: 15px; height: 15px; }
+
+/* Palavras em destaque em verde */
+.hl {
+  color: #3ee896;
+  background: linear-gradient(transparent 64%, #16d97c33 64%, #16d97c33 92%, transparent 92%);
+}
+.hl strong, strong .hl, .hl b { color: inherit; }

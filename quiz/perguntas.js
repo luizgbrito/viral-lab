@@ -2,8 +2,8 @@
 window.QUIZ = {
   destino: "../vsl/",
   abertura: {
-    titulo: "O que está {travando} os seus Reels?",
-    texto: "Monte um plano pro seu perfil e descubra por onde começar a testar o seu Formato Assinatura.",
+    titulo: "Descubra o formato de Reels que pode {viralizar seu perfil}",
+    texto: "Saia das mesmas views, descubra o que faz gente nova parar no seu vídeo e saiba qual formato vale repetir. Responda o quiz pra montar seu primeiro teste.",
     cta: "Começar o quiz",
   },
   perguntas: [
@@ -104,10 +104,16 @@ window.QUIZ = {
     nenhum: "Na aula, você vai ver onde encontrar a taxa de Reels pulados nos Insights do Instagram.",
   },
   prova: {
-    titulo: "Como um perfil de tortas de feira cresceu com Reels",
+    titulo: "De 2.500 a mais de 37 mil seguidores vendendo tortas na feira",
     nome: "Doce Ninho Confeitaria",
-    texto: "A Doce Ninho vende tortas numa feira. O perfil saiu de 2.500 para mais de 37 mil seguidores. Na aula, eu te mostro como testar formatos no seu perfil.",
-    imagem: "../imagens/provas/boloDepois.webp",
+    texto: "A Doce Ninho Confeitaria transformou o preparo das tortas e a rotina da feira em conteúdo. No print do depois, dá pra ver um Reel com 706 mil visualizações.",
+    imagens: [
+      { arquivo: "../imagens/provas/boloAntes.webp", rotulo: "Antes", alt: "Grade de Reels da Doce Ninho antes" },
+      { arquivo: "../imagens/provas/boloDepois.webp", rotulo: "Depois", alt: "Grade de Reels da Doce Ninho com um vídeo de 706 mil visualizações" },
+    ],
+    depoimento: "Quando o negócio vale a pena, gente indica de olho fechado cara.",
+    autor: "Rone Arruda, Doce Ninho Confeitaria",
+    printDepoimento: "../imagens/provas/feedback.webp",
     retrato: "../imagens/jube-retrato-cor.webp",
   },
   compromisso: {
@@ -135,7 +141,7 @@ window.QUIZ = {
     },
   },
   final: {
-    texto: "Na aula, o Vinícius mostra como usar o Número Invisível e o Protocolo 14×2 pra encontrar seu Formato Assinatura.",
+    texto: "Na aula, eu mostro onde fica o Número Invisível e o teste de 14 dias pra descobrir qual formato faz gente nova parar pra assistir. Depois você usa o Protocolo 14×2 pra multiplicar o que deu certo.",
     cta: "Assistir à aula agora",
   },
 };

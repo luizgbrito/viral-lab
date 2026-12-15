@@ -206,3 +206,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .autor-quiz { display: flex; align-items: center; gap: 9px; margin-top: 12px; font-size: 14px; }
 .autor-quiz img { border-radius: 50%; object-fit: cover; object-position: 50% 30%; }
 .diagnostico .botao, .prova .botao { margin-top: 17px; }
+
+.provas-quiz { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.provas-quiz a { display: block; }
+.provas-quiz figure img { width: 100%; height: auto; aspect-ratio: 820 / 1680; }
+.provas-quiz figcaption { text-align: center; }
+.depoimento-quiz { margin: 14px 0 0; padding: 12px 14px; border: 1px solid var(--linha); border-radius: 14px; background: var(--painel); }
+.depoimento-quiz p { margin: 0 0 5px; color: var(--branco); }
+.depoimento-quiz cite, .relato-quiz summary { color: var(--cinza); font-size: 13px; }
+.relato-quiz { margin-top: 9px; }
+.relato-quiz summary { padding-block: 8px; cursor: pointer; }
+.relato-quiz img { width: min(100%, 320px); height: auto; border-radius: 12px; }

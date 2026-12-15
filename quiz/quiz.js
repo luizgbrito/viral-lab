@@ -86,7 +86,9 @@
     progresso.setAttribute("aria-valuenow", atual);
     progresso.setAttribute("aria-valuetext", fim ? "Quiz concluído" : atual + " de " + ultimaEtapa);
     document.body.dataset.tela = tipo;
-    evento("QuizEtapa", { etapa: pergunta?.id || tipo, ordem: indice });
+    const etapa = pergunta?.id || tipo;
+    window.jornadaQuiz?.(etapa);
+    evento("QuizEtapa", { etapa, ordem: indice });
 
     tela.classList.remove("entrar");
     void tela.offsetWidth;
@@ -270,9 +272,16 @@
     tela.innerHTML =
       '<section class="prova"><p class="etapa">Da prática</p>' +
       '<h2 class="titulo metal" tabindex="-1">' + textoSeguro(prova.titulo) + '</h2>' +
-      '<figure><img src="' + textoSeguro(prova.imagem) + '" alt="Grade de Reels da Doce Ninho Confeitaria">' +
-      '<figcaption>' + textoSeguro(prova.nome) + '</figcaption></figure>' +
+      '<div class="provas-quiz">' + prova.imagens.map(registro =>
+        '<figure><a href="' + textoSeguro(registro.arquivo) + '" target="_blank" rel="noopener"><img src="' +
+        textoSeguro(registro.arquivo) + '" alt="' + textoSeguro(registro.alt) +
+        '" width="820" height="1680"></a><figcaption>' + textoSeguro(registro.rotulo) + '</figcaption></figure>'
+      ).join("") + '</div>' +
       '<p class="sub">' + textoSeguro(prova.texto) + '</p>' +
+      '<blockquote class="depoimento-quiz"><p>“' + textoSeguro(prova.depoimento) + '”</p><cite>' +
+      textoSeguro(prova.autor) + '</cite></blockquote>' +
+      '<details class="relato-quiz"><summary>Ver a mensagem original do Rone</summary><img src="' +
+      textoSeguro(prova.printDepoimento) + '" alt="Mensagem de Rone Arruda indicando o trabalho do Vinícius" loading="lazy"></details>' +
       '<div class="autor-quiz"><img src="' + textoSeguro(prova.retrato) + '" alt="" width="38" height="38"><b>Vinícius Jubé</b></div>' +
       '<button type="button" class="botao">Continuar' + icone("seta") + '</button></section>';
     tela.querySelector("button").onclick = () => ir(indice + 1);
@@ -286,7 +295,7 @@
       '<div class="resultado">' +
       '<span class="selo-ico">' + icone("check") + '</span>' +
       '<p class="etapa">' + (respostas.assinou ? 'Seu plano assinado' : 'Seu próximo teste') + '</p>' +
-      '<h2 class="titulo metal" tabindex="-1">Descubra seu Formato Assinatura na aula</h2>' +
+      '<h2 class="titulo metal" tabindex="-1">Descubra seu Formato Assinatura em 14 dias</h2>' +
       '<div class="contexto">' +
       (respostas.arroba ? '<span>Perfil</span><b>@' + textoSeguro(respostas.arroba) + '</b>' : '') +
       '<span>Nicho</span><b>' + textoSeguro(rotulo("nicho")) + '</b>' +
@@ -296,10 +305,13 @@
       '<a class="botao verde-botao" href="' + textoSeguro(url.href) + '">' +
       icone("play") + textoSeguro(quiz.final.cta) + '</a></div>';
 
-    tela.querySelector("a").onclick = () => evento("QuizConcluido", {
-      nicho: respostas.nicho, momento: respostas.tempo, trava: respostas.trava, objetivo: respostas.sonho,
-      formatos: respostas.formatos, metrica: respostas.numero,
-    });
+    tela.querySelector("a").onclick = () => {
+      window.jornadaQuiz?.("clique_vsl");
+      evento("QuizConcluido", {
+        nicho: respostas.nicho, momento: respostas.tempo, trava: respostas.trava, objetivo: respostas.sonho,
+        formatos: respostas.formatos, metrica: respostas.numero,
+      });
+    };
   }
 
   voltar.onclick = () => ir(indice - 1);

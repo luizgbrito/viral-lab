@@ -7,8 +7,10 @@
  * obrig: true = não deixa avançar vazio.
  */
 window.CHECKIN = {
-  // Endereço do servidor de respostas (pasta checkin-api). Vazio = guarda só no aparelho do aluno.
-  endpoint: location.hostname === "localhost" ? "http://localhost:3390" : "",
+  // A prévia local usa a API local. O site publicado usa o serviço do Easypanel.
+  endpoint: location.hostname === "localhost" || location.hostname === "127.0.0.1"
+    ? "http://localhost:3390"
+    : "https://viral-lab-checkin.0ldn8c.easypanel.host",
   // Link do presente de boas-vindas. Vazio = a tela final não mostra o botão de presente.
   presente: "",
   // Botão da tela final na página /onboarding

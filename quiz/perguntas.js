@@ -9,8 +9,6 @@
 window.QUIZ = {
   // Para onde vai no fim. As UTMs e o fbclid da URL do quiz seguem junto.
   destino: "../vsl/",
-  // ID do pixel da Meta. Vazio = não carrega pixel.
-  pixel: "",
 
   telas: [
     {

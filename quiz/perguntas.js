@@ -41,6 +41,26 @@ window.QUIZ = {
       ],
     },
     {
+      id: "formatos",
+      titulo: "Como você costuma testar seus Reels?",
+      opcoes: [
+        { id: "primeiro", rotulo: "Ainda vou gravar meus primeiros vídeos", icone: "semente" },
+        { id: "mesmo", rotulo: "Quase sempre gravo do mesmo jeito", icone: "video" },
+        { id: "variado", rotulo: "Já testei formatos diferentes, mas sem comparar", icone: "repetir" },
+        { id: "comparado", rotulo: "Já comparo os resultados dos meus testes", icone: "subida" },
+      ],
+    },
+    {
+      id: "numero",
+      titulo: "Quando um Reel sai, o que você olha primeiro?",
+      opcoes: [
+        { id: "views", rotulo: "Visualizações e curtidas", icone: "subida" },
+        { id: "reels_pulados", rotulo: "A taxa de Reels pulados", icone: "queda" },
+        { id: "seguidores", rotulo: "Quantos seguidores o vídeo trouxe", icone: "pessoas" },
+        { id: "nenhum", rotulo: "Ainda não acompanho os números", icone: "semente" },
+      ],
+    },
+    {
       id: "sonho",
       titulo: "O que você mais quer conquistar com os Reels?",
       opcoes: [
@@ -63,6 +83,33 @@ window.QUIZ = {
       atalhos: [5000, 10000, 25000, 50000],
     },
   ],
+  exemplos: {
+    negocio: "Mostre um bastidor do seu trabalho e explique uma decisão que o cliente nem sempre vê.",
+    saude: "Responda uma dúvida frequente em formato de mito ou verdade.",
+    educacao: "Responda em vídeo uma pergunta que seu público sempre te faz.",
+    digital: "Compare dois jeitos de resolver o mesmo problema e mostre na prática quando cada um funciona.",
+    criador: "Grave um POV sobre uma situação que seu público reconhece de cara.",
+    outro: "Escolha uma dúvida comum sobre o seu assunto e responda em um Reel curto.",
+  },
+  primeiroTeste: {
+    primeiro: "Comece com dois Reels do mesmo formato sobre assuntos parecidos. Assim você já tem o que comparar.",
+    mesmo: "Use o mesmo assunto em dois formatos diferentes pra descobrir qual prende mais atenção.",
+    variado: "Escolha dois Reels sobre assuntos parecidos e compare os resultados antes de decidir o que gravar de novo.",
+    comparado: "Pegue um formato que funcionou e repita com outro assunto pra ver se o resultado se sustenta.",
+  },
+  leitura: {
+    views: "Além das views e curtidas, olhe quantas pessoas pularam o início do Reel.",
+    reels_pulados: "Use a taxa de Reels pulados pra comparar as aberturas de dois vídeos do mesmo formato.",
+    seguidores: "Compare os seguidores que cada Reel trouxe e use a taxa de pulos pra entender o que aconteceu no começo do vídeo.",
+    nenhum: "Na aula, você vai ver onde encontrar a taxa de Reels pulados nos Insights do Instagram.",
+  },
+  prova: {
+    titulo: "Como um perfil de tortas de feira cresceu com Reels",
+    nome: "Doce Ninho Confeitaria",
+    texto: "A Doce Ninho vende tortas numa feira. O perfil saiu de 2.500 para mais de 37 mil seguidores. Na aula, eu te mostro como testar formatos no seu perfil.",
+    imagem: "../imagens/provas/boloDepois.webp",
+    retrato: "../imagens/jube-retrato-cor.webp",
+  },
   compromisso: {
     titulo: "Assine seu compromisso com o próximo Reel",
     texto: "Vou testar um formato e comparar o resultado antes de decidir o que repetir.",
@@ -71,23 +118,20 @@ window.QUIZ = {
   recomendacoes: {
     ideias: {
       titulo: "Comece por um assunto que seu público já pergunta",
-      texto: "Pegue uma pergunta que você costuma ouvir e transforme a resposta em um Reel. Uma caixinha ou um vídeo de perguntas e respostas já te dá uma estrutura pra começar.",
     },
     camera: {
       titulo: "Teste um formato em que você aparece menos",
-      texto: "Comece narrando imagens ou comentando outro vídeo em tela dividida. Assim você consegue testar o assunto enquanto ganha confiança pra gravar.",
     },
     views: {
       titulo: "Teste jeitos diferentes de abrir o mesmo Reel",
-      texto: "Escolha um assunto e grave duas versões com começos diferentes. Na aula, veja onde encontrar a taxa de Reels pulados pra comparar esses começos.",
+      texto: "Escolha um assunto e grave duas versões com começos diferentes. Mantenha o restante do vídeo igual pra conseguir comparar.",
     },
     constancia: {
       titulo: "Escolha um formato fácil de repetir",
-      texto: "Separe dois assuntos e grave os dois com a mesma estrutura. Assim você simplifica a produção e já tem vídeos pra comparar.",
     },
     repetir: {
       titulo: "Compare o vídeo que foi bem com um que flopou",
-      texto: "Escolha dois vídeos do mesmo formato e compare como cada um começa. Na aula, o Vinícius mostra qual número do Instagram usar nessa comparação.",
+      texto: "Escolha dois vídeos do mesmo formato e compare como cada um começa.",
     },
   },
   final: {

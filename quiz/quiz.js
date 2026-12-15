@@ -11,7 +11,8 @@
   const voltar = document.getElementById("voltar");
   const reduzirMovimento = window.matchMedia("(prefers-reduced-motion: reduce)");
   const numero = new Intl.NumberFormat("pt-BR");
-  const ultimaEtapa = perguntas.length + 1;
+  const telasDepoisDasPerguntas = ["diagnostico", "prova", "pacto", "final"];
+  const ultimaEtapa = perguntas.length + telasDepoisDasPerguntas.length - 1;
   let indice = 0;
   let avancando = null;
 
@@ -71,12 +72,13 @@
 
   function desenhar(moverFoco = false) {
     const inicio = indice === 0;
-    const assinatura = indice === ultimaEtapa;
     const fim = indice > ultimaEtapa;
     const pergunta = perguntas[indice - 1];
     const atual = Math.min(indice, ultimaEtapa);
     const percentual = Math.round(atual / ultimaEtapa * 100);
-    const tipo = inicio ? "abertura" : fim ? "final" : assinatura ? "pacto" : pergunta.tipo || "pergunta";
+    const tipo = inicio ? "abertura"
+      : pergunta ? pergunta.tipo || "pergunta"
+      : telasDepoisDasPerguntas[indice - perguntas.length - 1];
 
     voltar.hidden = inicio;
     barra.style.width = percentual + "%";
@@ -90,7 +92,9 @@
     void tela.offsetWidth;
     if (inicio) desenharAbertura();
     else if (fim) desenharResultado();
-    else if (assinatura) desenharAssinatura();
+    else if (tipo === "diagnostico") desenharDiagnostico();
+    else if (tipo === "prova") desenharProva();
+    else if (tipo === "pacto") desenharAssinatura();
     else if (tipo === "perfil") desenharPerfil(pergunta);
     else if (tipo === "meta") desenharMeta(pergunta);
     else desenharPergunta(pergunta);
@@ -235,14 +239,46 @@
     };
   }
 
-  function desenharResultado() {
+  function desenharDiagnostico() {
     const recomendacao = quiz.recomendacoes[respostas.trava];
-    const dica = respostas.tempo === "agora" && ["views", "repetir"].includes(respostas.trava)
-      ? "Grave duas versões do seu primeiro Reel sobre o mesmo assunto e mude só a abertura. Na aula, veja como usar a taxa de Reels pulados pra comparar as duas."
-      : recomendacao.texto;
     const titulo = respostas.tempo === "agora" && respostas.trava === "repetir"
       ? "Compare duas versões do seu primeiro Reel"
       : recomendacao.titulo;
+    const exemplo = respostas.trava === "camera"
+      ? "Grave as imagens do seu assunto primeiro e narre por cima para criar seu Reel."
+      : quiz.exemplos[respostas.nicho];
+    const primeiroTeste = respostas.tempo === "agora" || respostas.formatos === "primeiro"
+      ? quiz.primeiroTeste.primeiro
+      : quiz.primeiroTeste[respostas.formatos];
+    const comoTestar = respostas.trava === "views" || respostas.trava === "repetir"
+      ? respostas.tempo === "agora" || respostas.formatos === "primeiro"
+        ? "Grave duas versões do seu primeiro Reel e mude apenas a abertura. Assim você já tem o que comparar."
+        : recomendacao.texto
+      : primeiroTeste;
+    tela.innerHTML =
+      '<section class="diagnostico"><p class="etapa">Seu diagnóstico</p>' +
+      '<h2 class="titulo metal" tabindex="-1">' + textoSeguro(titulo) + '</h2>' +
+      '<div class="leitura"><h3>O que gravar</h3><p>' + textoSeguro(exemplo) + '</p></div>' +
+      '<div class="leitura"><h3>Como testar</h3><p>' + textoSeguro(comoTestar) + '</p></div>' +
+      '<div class="leitura"><h3>O que observar</h3><p>' + textoSeguro(quiz.leitura[respostas.numero]) + '</p></div>' +
+      '<button type="button" class="botao">Continuar' + icone("seta") + '</button></section>';
+    tela.querySelector("button").onclick = () => ir(indice + 1);
+  }
+
+  function desenharProva() {
+    const prova = quiz.prova;
+    tela.innerHTML =
+      '<section class="prova"><p class="etapa">Da prática</p>' +
+      '<h2 class="titulo metal" tabindex="-1">' + textoSeguro(prova.titulo) + '</h2>' +
+      '<figure><img src="' + textoSeguro(prova.imagem) + '" alt="Grade de Reels da Doce Ninho Confeitaria">' +
+      '<figcaption>' + textoSeguro(prova.nome) + '</figcaption></figure>' +
+      '<p class="sub">' + textoSeguro(prova.texto) + '</p>' +
+      '<div class="autor-quiz"><img src="' + textoSeguro(prova.retrato) + '" alt="" width="38" height="38"><b>Vinícius Jubé</b></div>' +
+      '<button type="button" class="botao">Continuar' + icone("seta") + '</button></section>';
+    tela.querySelector("button").onclick = () => ir(indice + 1);
+  }
+
+  function desenharResultado() {
     const url = new URL(quiz.destino, window.location.href);
     url.search = window.location.search;
     url.searchParams.set("q_nicho", respostas.nicho);
@@ -250,8 +286,7 @@
       '<div class="resultado">' +
       '<span class="selo-ico">' + icone("check") + '</span>' +
       '<p class="etapa">' + (respostas.assinou ? 'Seu plano assinado' : 'Seu próximo teste') + '</p>' +
-      '<h2 class="titulo metal" tabindex="-1">' + textoSeguro(titulo) + '</h2>' +
-      '<p class="sub">' + textoSeguro(dica) + '</p>' +
+      '<h2 class="titulo metal" tabindex="-1">Descubra seu Formato Assinatura na aula</h2>' +
       '<div class="contexto">' +
       (respostas.arroba ? '<span>Perfil</span><b>@' + textoSeguro(respostas.arroba) + '</b>' : '') +
       '<span>Nicho</span><b>' + textoSeguro(rotulo("nicho")) + '</b>' +
@@ -263,6 +298,7 @@
 
     tela.querySelector("a").onclick = () => evento("QuizConcluido", {
       nicho: respostas.nicho, momento: respostas.tempo, trava: respostas.trava, objetivo: respostas.sonho,
+      formatos: respostas.formatos, metrica: respostas.numero,
     });
   }
 

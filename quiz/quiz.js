@@ -10,6 +10,8 @@
   const progresso = document.querySelector(".progresso");
   const voltar = document.getElementById("voltar");
   const reduzirMovimento = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const numero = new Intl.NumberFormat("pt-BR");
+  const ultimaEtapa = perguntas.length + 1;
   let indice = 0;
   let avancando = null;
 
@@ -33,6 +35,7 @@
     ideia: '<path d="M9 18h6M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/>',
     play: '<path d="M6 3l14 9-14 9V3Z"/>',
     seta: '<path d="M5 12h14M12 5l7 7-7 7"/>',
+    digital: '<path d="M12 10a2 2 0 0 0-2 2c0 1-.1 2.5-.5 4M14 13c0 2.4-.6 4.9-1 6M17 11c.2 3.6-.3 6.8-1.1 9.2M6 13a6 6 0 1 1 12-1M3 16c.6-1.5 1-2.8 1-4a8 8 0 1 1 16 0v2M8 18l-1 2M11 18l-1 3M19 17l-.5 2"/>',
   };
 
   function icone(nome) {
@@ -50,7 +53,8 @@
   }
 
   function salvar() {
-    try { localStorage.setItem("viral_quiz", JSON.stringify(respostas)); } catch {}
+    const { arroba, ...preferencias } = respostas;
+    try { localStorage.setItem("viral_quiz", JSON.stringify(preferencias)); } catch {}
   }
 
   function rotulo(id) {
@@ -67,22 +71,28 @@
 
   function desenhar(moverFoco = false) {
     const inicio = indice === 0;
-    const fim = indice > perguntas.length;
+    const assinatura = indice === ultimaEtapa;
+    const fim = indice > ultimaEtapa;
     const pergunta = perguntas[indice - 1];
-    const atual = Math.min(indice, perguntas.length);
-    const percentual = Math.round(atual / perguntas.length * 100);
+    const atual = Math.min(indice, ultimaEtapa);
+    const percentual = Math.round(atual / ultimaEtapa * 100);
+    const tipo = inicio ? "abertura" : fim ? "final" : assinatura ? "pacto" : pergunta.tipo || "pergunta";
 
     voltar.hidden = inicio;
     barra.style.width = percentual + "%";
+    progresso.setAttribute("aria-valuemax", ultimaEtapa);
     progresso.setAttribute("aria-valuenow", atual);
-    progresso.setAttribute("aria-valuetext", fim ? "Quiz concluído" : atual + " de " + perguntas.length);
-    document.body.dataset.tela = inicio ? "abertura" : fim ? "final" : "pergunta";
-    evento("QuizEtapa", { etapa: inicio ? "abertura" : fim ? "final" : pergunta.id, ordem: indice });
+    progresso.setAttribute("aria-valuetext", fim ? "Quiz concluído" : atual + " de " + ultimaEtapa);
+    document.body.dataset.tela = tipo;
+    evento("QuizEtapa", { etapa: pergunta?.id || tipo, ordem: indice });
 
     tela.classList.remove("entrar");
     void tela.offsetWidth;
     if (inicio) desenharAbertura();
     else if (fim) desenharResultado();
+    else if (assinatura) desenharAssinatura();
+    else if (tipo === "perfil") desenharPerfil(pergunta);
+    else if (tipo === "meta") desenharMeta(pergunta);
     else desenharPergunta(pergunta);
     tela.classList.add("entrar");
 
@@ -102,10 +112,14 @@
     tela.querySelector("button").onclick = () => ir(1);
   }
 
-  function desenharPergunta(pergunta) {
-    tela.innerHTML =
-      '<p class="etapa">Pergunta ' + indice + ' de ' + perguntas.length + '</p>' +
+  function cabecaPergunta(pergunta) {
+    return '<p class="etapa">Pergunta ' + indice + ' de ' + perguntas.length + '</p>' +
       '<h2 class="pergunta" tabindex="-1">' + textoSeguro(pergunta.titulo) + '</h2>' +
+      (pergunta.texto ? '<p class="sub">' + textoSeguro(pergunta.texto) + '</p>' : '');
+  }
+
+  function desenharPergunta(pergunta) {
+    tela.innerHTML = cabecaPergunta(pergunta) +
       '<div class="opcoes">' + pergunta.opcoes.map((opcao) => {
         const selecionada = respostas[pergunta.id] === opcao.id;
         return '<button type="button" class="opcao' + (selecionada ? ' marcada' : '') +
@@ -128,6 +142,99 @@
     });
   }
 
+  function desenharPerfil(pergunta) {
+    tela.innerHTML = cabecaPergunta(pergunta) +
+      '<form class="resposta-perfil"><label class="campo-perfil"><span aria-hidden="true">@</span>' +
+      '<input aria-label="Usuário do Instagram" name="perfil" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="31" placeholder="seu_usuario"></label>' +
+      '<p class="erro-perfil" role="alert" hidden>Use apenas letras, números, ponto ou sublinhado no seu @.</p>' +
+      '<button class="botao" type="submit">Continuar' + icone("seta") + '</button>' +
+      '<button class="pular" type="button">Ainda não tenho um perfil</button></form>';
+    const formulario = tela.querySelector("form");
+    const campo = formulario.elements.perfil;
+    const erro = tela.querySelector(".erro-perfil");
+    campo.value = respostas.arroba || "";
+    campo.oninput = () => {
+      erro.hidden = true;
+      campo.removeAttribute("aria-invalid");
+    };
+    formulario.onsubmit = (eventoForm) => {
+      eventoForm.preventDefault();
+      const arroba = campo.value.trim().replace(/^@/, "");
+      if (!/^[a-z\d._]{1,30}$/i.test(arroba)) {
+        erro.hidden = false;
+        campo.setAttribute("aria-invalid", "true");
+        campo.focus();
+        return;
+      }
+      respostas.arroba = arroba;
+      evento("QuizArroba", {});
+      ir(indice + 1);
+    };
+    tela.querySelector(".pular").onclick = () => {
+      delete respostas.arroba;
+      ir(indice + 1);
+    };
+  }
+
+  function desenharMeta(pergunta) {
+    tela.innerHTML = cabecaPergunta(pergunta) +
+      '<div class="meta-card"><output class="meta-valor" for="meta">+' + numero.format(pergunta.inicial) +
+      '</output><span class="meta-unidade">seguidores</span>' +
+      '<input id="meta" type="range" aria-label="Meta de novos seguidores" min="' + pergunta.min +
+      '" max="' + pergunta.max + '" step="' + pergunta.passo + '">' +
+      '<div class="metas-rapidas" aria-label="Metas sugeridas">' + pergunta.atalhos.map((meta) =>
+        '<button type="button" class="meta-atalho" aria-pressed="false" data-meta="' + meta + '">' + numero.format(meta) + '</button>'
+      ).join("") + '</div></div><button type="button" class="botao" data-meta-continuar>Continuar' +
+      icone("seta") + '</button>';
+    const controle = tela.querySelector("#meta");
+    const valor = tela.querySelector("output");
+    const atalhos = tela.querySelectorAll(".meta-atalho");
+    controle.value = respostas.meta || pergunta.inicial;
+    const atualizar = () => {
+      const meta = Number(controle.value);
+      respostas.meta = meta;
+      valor.textContent = "+" + numero.format(meta);
+      controle.setAttribute("aria-valuetext", numero.format(meta) + " novos seguidores");
+      atalhos.forEach((atalho) => {
+        atalho.setAttribute("aria-pressed", Number(atalho.dataset.meta) === meta ? "true" : "false");
+      });
+    };
+    controle.oninput = atualizar;
+    atalhos.forEach((atalho) => {
+      atalho.onclick = () => { controle.value = atalho.dataset.meta; atualizar(); };
+    });
+    tela.querySelector("[data-meta-continuar]").onclick = () => { salvar(); ir(indice + 1); };
+    atualizar();
+  }
+
+  function desenharAssinatura() {
+    const compromisso = quiz.compromisso;
+    const perfil = respostas.arroba ? "@" + respostas.arroba : "Meu perfil";
+    tela.innerHTML =
+      '<div class="assinatura"><p class="etapa">Seu compromisso</p>' +
+      '<h2 class="titulo metal" tabindex="-1">' + textoSeguro(compromisso.titulo) + '</h2>' +
+      '<blockquote class="cartao-assinatura"><p>' + textoSeguro(compromisso.texto) + '</p>' +
+      '<b>' + textoSeguro(perfil) + '</b></blockquote>' +
+      '<button type="button" class="assinar">' + icone("digital") + textoSeguro(compromisso.cta) + '</button>' +
+      '<button type="button" class="pular">Continuar sem assinar</button></div>';
+    const cartao = tela.querySelector(".cartao-assinatura");
+    const botao = tela.querySelector(".assinar");
+    botao.onclick = () => {
+      respostas.assinou = true;
+      salvar();
+      evento("QuizCompromisso", {});
+      cartao.classList.add("assinado");
+      botao.textContent = "Compromisso assinado";
+      botao.disabled = true;
+      avancando = window.setTimeout(() => ir(indice + 1), reduzirMovimento.matches ? 0 : 360);
+    };
+    tela.querySelector(".pular").onclick = () => {
+      respostas.assinou = false;
+      salvar();
+      ir(indice + 1);
+    };
+  }
+
   function desenharResultado() {
     const recomendacao = quiz.recomendacoes[respostas.trava];
     const dica = respostas.tempo === "agora" && ["views", "repetir"].includes(respostas.trava)
@@ -142,11 +249,14 @@
     tela.innerHTML =
       '<div class="resultado">' +
       '<span class="selo-ico">' + icone("check") + '</span>' +
-      '<p class="etapa">Seu próximo teste</p>' +
+      '<p class="etapa">' + (respostas.assinou ? 'Seu plano assinado' : 'Seu próximo teste') + '</p>' +
       '<h2 class="titulo metal" tabindex="-1">' + textoSeguro(titulo) + '</h2>' +
       '<p class="sub">' + textoSeguro(dica) + '</p>' +
-      '<div class="contexto"><span>Seu perfil</span><b>' + textoSeguro(rotulo("nicho")) + '</b>' +
-      '<span>Seu objetivo</span><b>' + textoSeguro(rotulo("sonho")) + '</b></div>' +
+      '<div class="contexto">' +
+      (respostas.arroba ? '<span>Perfil</span><b>@' + textoSeguro(respostas.arroba) + '</b>' : '') +
+      '<span>Nicho</span><b>' + textoSeguro(rotulo("nicho")) + '</b>' +
+      '<span>Objetivo</span><b>' + textoSeguro(rotulo("sonho")) + '</b>' +
+      '<span>Meta em 3 meses</span><b>+' + numero.format(respostas.meta) + ' seguidores</b></div>' +
       '<p class="texto">' + textoSeguro(quiz.final.texto) + '</p>' +
       '<a class="botao verde-botao" href="' + textoSeguro(url.href) + '">' +
       icone("play") + textoSeguro(quiz.final.cta) + '</a></div>';

@@ -3,7 +3,7 @@ window.QUIZ = {
   destino: "../vsl/",
   abertura: {
     titulo: "O que está {travando} os seus Reels?",
-    texto: "Responda quatro perguntas e descubra o que vale testar primeiro no seu perfil.",
+    texto: "Monte um plano pro seu perfil e descubra por onde começar a testar o seu Formato Assinatura.",
     cta: "Começar o quiz",
   },
   perguntas: [
@@ -50,7 +50,24 @@ window.QUIZ = {
         { id: "renda", rotulo: "Ganhar dinheiro com conteúdo", icone: "dinheiro" },
       ],
     },
+    {
+      id: "arroba", tipo: "perfil",
+      titulo: "Qual é o @ do seu perfil?",
+      texto: "Vou usar seu @ na sua assinatura e no resumo do seu plano.",
+    },
+    {
+      id: "meta", tipo: "meta",
+      titulo: "Quantos seguidores você quer ganhar nos próximos 3 meses?",
+      texto: "Arraste pra escolher uma meta que faça sentido pra você.",
+      min: 1000, max: 50000, passo: 1000, inicial: 10000,
+      atalhos: [5000, 10000, 25000, 50000],
+    },
   ],
+  compromisso: {
+    titulo: "Assine seu compromisso com o próximo Reel",
+    texto: "Vou testar um formato e comparar o resultado antes de decidir o que repetir.",
+    cta: "Assinar meu compromisso",
+  },
   recomendacoes: {
     ideias: {
       titulo: "Comece por um assunto que seu público já pergunta",
@@ -74,7 +91,7 @@ window.QUIZ = {
     },
   },
   final: {
-    texto: "Na aula, o Vinícius mostra como usar os números do Instagram e o Protocolo 14×2 pra encontrar o formato que vale repetir.",
+    texto: "Na aula, o Vinícius mostra como usar o Número Invisível e o Protocolo 14×2 pra encontrar seu Formato Assinatura.",
     cta: "Assistir à aula agora",
   },
 };

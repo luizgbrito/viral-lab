@@ -134,3 +134,58 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* Perfil, meta e compromisso */
+.resposta-perfil, .meta-card { margin-top: 24px; }
+.campo-perfil {
+  display: flex; align-items: center; gap: 10px; min-height: 58px; padding: 0 15px;
+  border: 1px solid var(--linha); border-radius: 15px; background: var(--painel);
+}
+.campo-perfil:focus-within { border-color: var(--verde); }
+.campo-perfil span { color: var(--verde); font-weight: 700; }
+.campo-perfil input {
+  width: 100%; min-width: 0; padding: 12px 0; border: 0; outline: none;
+  background: transparent; color: var(--branco); font: inherit; font-size: 16px;
+}
+.erro-perfil { margin: 8px 0 0; color: #ffc185; font-size: 13px; }
+.pular {
+  display: block; min-height: 44px; margin: 7px auto 0; padding: 0 10px; border: 0;
+  background: transparent; color: var(--cinza); font-size: 14px; text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.meta-card {
+  padding: 18px; border: 1px solid var(--linha); border-radius: 19px; background: var(--painel); text-align: center;
+}
+.meta-valor {
+  display: block; color: var(--branco); font: 760 clamp(36px, 10vw, 48px)/1.1 "Geist", sans-serif;
+  font-variant-numeric: tabular-nums; letter-spacing: -.05em;
+}
+.meta-unidade { color: var(--cinza); font-size: 14px; }
+#meta { display: block; width: 100%; height: 40px; margin: 8px 0 3px; accent-color: var(--verde); cursor: pointer; }
+.metas-rapidas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.meta-atalho {
+  min-height: 44px; padding: 0 3px; border: 1px solid var(--linha); border-radius: 9px;
+  background: var(--painel-2); font-size: clamp(11px, 3.3vw, 13px);
+}
+.meta-atalho[aria-pressed="true"] { border-color: var(--verde); background: #16d97c14; color: var(--verde); }
+.assinatura { flex: 1; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+.assinatura .titulo { margin-top: 9px; font-size: clamp(27px, 8vw, 33px); text-wrap: balance; }
+.cartao-assinatura {
+  margin: 20px 0 0; padding: 18px 19px; border: 1px solid var(--linha); border-radius: 16px;
+  background: var(--painel); text-align: left; overflow-wrap: anywhere;
+}
+.cartao-assinatura p { margin: 0; color: #ddd; }
+.cartao-assinatura b {
+  display: block; width: fit-content; max-width: 100%; margin-top: 13px; border-bottom: 1px solid #ffffff33;
+  color: var(--cinza); font: italic 620 17px "Geist", sans-serif;
+}
+.cartao-assinatura.assinado { border-color: var(--verde); }
+.cartao-assinatura.assinado b { color: var(--verde); }
+.assinar {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 54px; margin-top: 18px;
+  padding: 8px 12px; border: 1px solid #ffffff30; border-radius: 99px; background: var(--painel-2);
+  font-weight: 650;
+}
+.assinar .ico { width: 23px; height: 23px; color: var(--verde); }
+.assinar:disabled { cursor: default; }
+.contexto b { overflow-wrap: anywhere; min-width: 0; }

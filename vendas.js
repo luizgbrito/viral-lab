@@ -25,7 +25,7 @@ if (delayAtivo || document.body.hasAttribute("data-delay-ativo")) {
 }
 
 if (encerramentoDaAula) iniciarRelogio(encerramentoDaAula);
-if (vturb?.id && vturb.script) montarVTurb();
+if (painel && vturb?.id && vturb.script) montarVTurb();
 
 function iniciarRelogio(encerramento) {
   const destino = Date.parse(encerramento);
@@ -122,9 +122,10 @@ function prepararPalavras(titulo) {
   titulo.classList.add("titulo-ritmo");
 }
 
-// CTA fixo no celular: aparece depois da VSL e some quando a oferta está na tela.
+// CTA fixo no celular: aparece depois da abertura e some quando a oferta está na tela.
 const ctaFixo = document.querySelector("[data-cta-fixo]");
-if (ctaFixo && "IntersectionObserver" in window) {
+const limiteCtaFixo = document.querySelector("[data-cta-fixo-limite]") || painel;
+if (ctaFixo && limiteCtaFixo && "IntersectionObserver" in window) {
   const precoFixo = ctaFixo.querySelector("[data-cta-fixo-preco]");
   if (precoFixo && parcelamento?.vezes && parcelamento.valor) precoFixo.textContent = `${parcelamento.vezes}x de ${parcelamento.valor}`;
   const oferta = document.querySelector("#oferta");
@@ -140,7 +141,7 @@ if (ctaFixo && "IntersectionObserver" in window) {
   new IntersectionObserver(([e]) => {
     passouVideo = !e.isIntersecting && e.boundingClientRect.top < 0;
     atualizarFixo();
-  }).observe(painel);
+  }).observe(limiteCtaFixo);
   const vigiaOferta = new IntersectionObserver((entradas) => {
     for (const e of entradas) e.isIntersecting ? visiveis.add(e.target) : visiveis.delete(e.target);
     atualizarFixo();

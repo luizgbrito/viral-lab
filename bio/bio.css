@@ -102,3 +102,38 @@
   .bio-atalhos a { padding-inline: 6px; text-align: center; }
   .bio .cta-fixo { padding-bottom: max(10px, env(safe-area-inset-bottom)); }
 }
+
+.bio-midias-duplas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 3vw, 28px);
+}
+.bio-depoimentos, .bio-produto-por-dentro { margin-top: clamp(28px, 5vw, 56px); }
+.bio-depoimentos h3 { margin-bottom: 18px; }
+.bio-depoimentos .bio-midias-duplas { max-width: 670px; margin-inline: auto; }
+.bio-depoimentos .bio-midia {
+  padding: clamp(8px, 1.6vw, 16px);
+  border: 1px solid #ffffff24;
+  border-radius: 18px;
+  background: #151515;
+}
+.bio-midia { min-width: 0; margin: 0; }
+.bio-midia video, .bio-midia-tela {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #101010;
+}
+.bio-midia video { max-height: 475px; object-fit: contain; }
+.bio-midia figcaption { color: var(--cinza); margin: 10px 0 2px; font-size: .85rem; }
+.bio-produto-por-dentro .bio-midia { display: flex; flex-direction: column; }
+.bio-produto-por-dentro .bio-midia-tela { max-width: 340px; margin: 18px auto 0; align-self: center; }
+.bio-produto-por-dentro .bio-tela-vertical { max-width: 238px; }
+.bio-tela-vertical img { display: block; width: 100%; height: auto; }
+.bio .bio-case-perfil .ampliar-registro { aspect-ratio: 3 / 2; }
+@media (max-width: 600px) {
+  .bio-produto-por-dentro { grid-template-columns: 1fr; }
+  .bio-depoimentos .bio-midias-duplas { gap: 9px; }
+}

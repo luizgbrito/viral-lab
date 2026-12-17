@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../icones.css">
   <link rel="stylesheet" href="../vendas.css">
-  <link rel="stylesheet" href="bio.css?v=1">
+  <link rel="stylesheet" href="bio.css?v=2">
   <script src="bio.js?v=1" defer></script>
   <script type="module" src="../vendas.js?v=bio1"></script>
   <script type="module" src="../modais.js"></script>
@@ -131,8 +131,36 @@
       <section class="bloco-lab casca" id="resultados" data-entrada>
         <p class="micro com-icone"><i class="icone icone-chat" aria-hidden="true"></i>Cases e depoimentos</p>
         <h2>Como os formatos aparecem <span class="metal">em outros negócios.</span></h2>
-        <p class="intro-lab">Separei dois perfis de nichos bem diferentes pra te mostrar como eles colocam os formatos em prática. Os prints mostram as visualizações naquele momento.</p>
+        <p class="intro-lab">Dá uma olhada nos prints de antes e depois e ouve os alunos contando como foi aplicar os formatos nos perfis deles.</p>
         <div class="grade-lab duas">
+          <article class="celula case-lab bio-case-perfil">
+            <h3>Lucas Yuri</h3>
+            <p>De 11 mil pra 135 mil seguidores, segundo os registros do perfil entre junho e dezembro de 2026.</p>
+            <div class="registros-duplos">
+              <figure class="registro-lab">
+                <button type="button" class="ampliar-registro" data-modal-imagem aria-haspopup="dialog" aria-controls="modal-lab" aria-label="Ampliar perfil de Lucas Yuri com 11 mil seguidores"><img src="midias/lucas-antes.webp" alt="Perfil de Lucas Yuri com 11 mil seguidores" width="589" height="374" loading="lazy" decoding="async"></button>
+                <figcaption>Antes · 16/06/26</figcaption>
+              </figure>
+              <figure class="registro-lab">
+                <button type="button" class="ampliar-registro" data-modal-imagem aria-haspopup="dialog" aria-controls="modal-lab" aria-label="Ampliar perfil de Lucas Yuri com 135 mil seguidores"><img src="midias/lucas-depois.webp" alt="Perfil de Lucas Yuri com 135 mil seguidores" width="1320" height="722" loading="lazy" decoding="async"></button>
+                <figcaption>Depois · 05/12/26</figcaption>
+              </figure>
+            </div>
+          </article>
+          <article class="celula case-lab">
+            <h3>Gustavo, Máquinas Pesadas</h3>
+            <p>O Gustavo grava sobre máquinas pesadas. Compara as visualizações na grade de Reels dele antes e depois.</p>
+            <div class="registros-duplos">
+              <figure class="registro-lab">
+                <button type="button" class="ampliar-registro" data-modal-imagem aria-haspopup="dialog" aria-controls="modal-lab" aria-label="Ampliar grade de Reels do Gustavo antes"><img src="midias/gustavo-antes.webp" alt="Grade de Reels do Gustavo antes, com as visualizações por vídeo" width="1320" height="2706" loading="lazy" decoding="async"></button>
+                <figcaption>Antes</figcaption>
+              </figure>
+              <figure class="registro-lab">
+                <button type="button" class="ampliar-registro" data-modal-imagem aria-haspopup="dialog" aria-controls="modal-lab" aria-label="Ampliar grade de Reels do Gustavo depois"><img src="midias/gustavo-depois.webp" alt="Grade de Reels do Gustavo depois, com as visualizações por vídeo" width="1320" height="2713" loading="lazy" decoding="async"></button>
+                <figcaption>Depois</figcaption>
+              </figure>
+            </div>
+          </article>
           <article class="celula case-lab">
             <h3>Rodrigo Freitas, O Tio do Algodão</h3>
             <p>Um negócio de algodão-doce que transforma dúvidas e bastidores do dia a dia em conteúdo. Na grade posterior, um dos Reels aparece com 25,5 mil visualizações.</p>
@@ -156,7 +184,20 @@
 </figure></div>
           </article>
         </div>
-        <p class="nota-lab">Os prints mostram casos individuais e visualizações por vídeo.</p>
+        <p class="nota-lab">Os prints registram resultados individuais de seguidores e visualizações.</p>
+        <div class="bio-depoimentos">
+          <h3>O Gustavo e o Lucas contam como foi</h3>
+          <div class="bio-midias-duplas">
+            <figure class="bio-midia">
+              <video controls playsinline preload="none" poster="midias/gustavo-poster.webp" width="426" height="752" aria-label="Depoimento do Gustavo, Máquinas Pesadas"><source src="midias/gustavo.mp4" type="video/mp4"></video>
+              <figcaption>Gustavo · Máquinas Pesadas</figcaption>
+            </figure>
+            <figure class="bio-midia">
+              <video controls playsinline preload="none" poster="midias/lucas-poster.webp" width="426" height="758" aria-label="Depoimento de Lucas Yuri"><source src="midias/lucas.mp4" type="video/mp4"></video>
+              <figcaption>Lucas Yuri · Criação de conteúdo</figcaption>
+            </figure>
+          </div>
+        </div>
         <div class="dividido depoimento-lab">
           <div><h3>O que o Rone me contou</h3><blockquote>“Quando o negócio vale a pena, gente indica de olho fechado cara.”<cite>Rone Arruda, Doce Ninho Confeitaria</cite></blockquote></div>
           <figure class="registro-lab registro-destaque">
@@ -209,6 +250,21 @@
             <div class="celula"><dt>Formatos de Reels</dt><dd class="metal">14</dd></div>
             <div class="celula"><dt>Ciclos de teste</dt><dd class="metal">2</dd></div>
           </dl>
+        </div>
+        <div class="bio-midias-duplas bio-produto-por-dentro">
+          <article class="celula bio-midia">
+            <h3>O Viral LAB por dentro</h3>
+            <p>Olha como as aulas e os módulos aparecem no celular.</p>
+            <picture class="bio-midia-tela bio-tela-vertical">
+              <source media="(prefers-reduced-motion: reduce)" srcset="midias/area-poster.webp">
+              <img src="midias/area-de-membros.gif" alt="Gravação da área de membros do Viral LAB, passando da aula para os módulos" width="350" height="556" loading="lazy" decoding="async">
+            </picture>
+          </article>
+          <article class="celula bio-midia">
+            <h3>Venâncio IA</h3>
+            <p>Você conta o que faz. O Venâncio te ajuda a sair com uma ideia, um gancho e um roteiro pronto pra gravar.</p>
+            <img class="bio-midia-tela" src="midias/venancio.webp" alt="Cartão do Venâncio IA na área de membros do Viral LAB" width="540" height="504" loading="lazy" decoding="async">
+          </article>
         </div>
       </section>
 

@@ -208,3 +208,15 @@ textarea.ck-campo { min-height: 48px; line-height: 1.4; }
 @media (prefers-reduced-motion: reduce) {
   .ck, .ck-tela, .ck-barra span, .ck-feito { animation: none !important; transition: none !important; }
 }
+
+/* Envio de imagens (prints do perfil) */
+.ck-arqs { display: grid; gap: 8px; margin-top: 22px; max-width: 520px; }
+.ck-arq { display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 8px; border-radius: 10px; background: #ffffff09; border: 1px solid #16d97c40; }
+.ck-arq img { width: 44px; height: 44px; object-fit: cover; border-radius: 7px; flex: none; }
+.ck-arq > svg { width: 18px; height: 18px; color: #3ee896; margin: 0 13px; flex: none; }
+.ck-arq-nome { flex: 1; min-width: 0; font-size: .92rem; color: #e6e6e6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ck-arq-x { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 8px; border: 0; background: transparent; color: #9a9a9a; cursor: pointer; }
+.ck-arq-x:hover { background: #ffffff12; color: #fff; }
+.ck-arq-x svg { width: 15px; height: 15px; }
+.ck-subir { margin-top: 12px; cursor: pointer; }
+.ck-subir svg { width: 17px; height: 17px; }

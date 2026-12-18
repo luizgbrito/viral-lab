@@ -9,7 +9,16 @@
   var C = window.CHECKIN;
   if (!C || !C.perguntas) return;
   var P = C.perguntas;
-  var CHAVE = "viral-lab-checkin";
+  var CHAVE = C.chave || "viral-lab-checkin";
+  var ROTA = C.rota || "/api/checkin";
+  var T = Object.assign({
+    chip: "Check-in do aluno",
+    titulo: "Oi! Quero te conhecer melhor e te ajudar ", destaque: "ainda mais.",
+    desc: "São perguntas rápidas sobre você e o seu perfil. Com elas eu entendo quem está entrando no Viral LAB e ajusto o conteúdo pra sua realidade.",
+    meta: "Leva uns 5 minutos. Dá pra fechar e continuar depois.",
+    fimTitulo: "Check-in feito", fimDestaque: "Boas-vindas ao Viral LAB.",
+    fimDesc: "Recebi as suas respostas. Agora é com você: acesse a área de membros e comece pela primeira aula.",
+  }, C.textos || {});
   var LETRAS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
   var toque = window.matchMedia("(hover: none)").matches;
 
@@ -38,7 +47,7 @@
     if (emVoo) { deNovo = true; return; }
     emVoo = true; deNovo = false;
     var final = !!st.feito;
-    fetch(C.endpoint.replace(/\/$/, "") + "/api/checkin", {
+    fetch(C.endpoint.replace(/\/$/, "") + ROTA, {
       method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: corpo(!st.perguntasOk || final),
     }).then(function (r) {
       if (!r.ok) throw new Error(r.status);
@@ -51,7 +60,7 @@
   // Se fechar a aba com algo por mandar, vai num envio que sobrevive ao fechamento
   window.addEventListener("pagehide", function () {
     if (!C.endpoint || (!deNovo && !emVoo) ) return;
-    try { fetch(C.endpoint.replace(/\/$/, "") + "/api/checkin", { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: corpo(false), keepalive: true }); } catch (e) {}
+    try { fetch(C.endpoint.replace(/\/$/, "") + ROTA, { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: corpo(false), keepalive: true }); } catch (e) {}
   });
   if (st.feito && !st.finalOk) setTimeout(enviar, 800);
 
@@ -64,11 +73,12 @@
     cima: '<path d="m18 15-6-6-6 6"/>',
     baixo: '<path d="m6 9 6 6 6-6"/>',
     seta: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    subir: '<path d="M12 16V4m0 0-5 5m5-5 5 5M4 20h16"/>',
     enter: '<path d="M9 10 4 15l5 5"/><path d="M20 4v7a4 4 0 0 1-4 4H4"/>',
     presente: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
   };
 
-  var ov = el("div", "ck"); ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "Check-in do aluno"); ov.hidden = true;
+  var ov = el("div", "ck"); ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", T.chip); ov.hidden = true;
   var barra = el("div", "ck-barra"); var barraIn = el("span"); barra.appendChild(barraIn);
   var topo = el("div", "ck-topo");
   var logo = el("img", "ck-logo"); logo.src = "../imagens/viral-lab-transparente.webp"; logo.alt = "Viral LAB"; logo.width = 64; logo.height = 38;
@@ -87,7 +97,7 @@
   var dir = 1;
 
   function progresso() {
-    var feitas = P.filter(function (p) { return st.r[p.id] != null && String(st.r[p.id]).trim() !== ""; }).length;
+    var feitas = P.filter(function (p) { var v = st.r[p.id]; return Array.isArray(v) ? v.length > 0 : v != null && String(v).trim() !== ""; }).length;
     barraIn.style.width = (st.i >= P.length ? 100 : Math.round(feitas / P.length * 100)) + "%";
   }
 
@@ -120,21 +130,21 @@
 
     if (st.i < 0) {
       caixa.classList.add("ck-abertura");
-      caixa.appendChild(el("span", "ck-chip", "Check-in do aluno"));
-      var h = el("h2", "ck-titulo"); h.appendChild(document.createTextNode("Oi! Quero te conhecer melhor e te ajudar "));
-      h.appendChild(el("span", "ck-verde", "ainda mais.")); caixa.appendChild(h);
-      caixa.appendChild(el("p", "ck-desc", "São perguntas rápidas sobre você e o seu perfil. Com elas eu entendo quem está entrando no Viral LAB e ajusto o conteúdo pra sua realidade."));
+      caixa.appendChild(el("span", "ck-chip", T.chip));
+      var h = el("h2", "ck-titulo"); h.appendChild(document.createTextNode(T.titulo));
+      h.appendChild(el("span", "ck-verde", T.destaque)); caixa.appendChild(h);
+      caixa.appendChild(el("p", "ck-desc", T.desc));
       var ok = botaoOk("Começar", true); caixa.appendChild(ok.w);
-      caixa.appendChild(el("p", "ck-meta", "Leva uns 5 minutos. Dá pra fechar e continuar depois."));
+      caixa.appendChild(el("p", "ck-meta", T.meta));
       ok.b.onclick = function () { ir(0); };
       atual = { avancar: function () { ir(0); } };
     } else if (st.i >= P.length) {
       caixa.classList.add("ck-abertura");
       var chk = el("span", "ck-feito"); chk.appendChild(svg(ICO.check, 3)); caixa.appendChild(chk);
       var nome = String(st.r.nome || "").trim().split(" ")[0];
-      var t = el("h2", "ck-titulo"); t.appendChild(document.createTextNode("Check-in feito" + (nome ? ", " + nome : "") + "! "));
-      t.appendChild(el("span", "ck-verde", "Boas-vindas ao Viral LAB.")); caixa.appendChild(t);
-      caixa.appendChild(el("p", "ck-desc", "Recebi as suas respostas. Agora é com você: acesse a área de membros e comece pela primeira aula."));
+      var t = el("h2", "ck-titulo"); t.appendChild(document.createTextNode(T.fimTitulo + (nome ? ", " + nome : "") + "! "));
+      t.appendChild(el("span", "ck-verde", T.fimDestaque)); caixa.appendChild(t);
+      caixa.appendChild(el("p", "ck-desc", T.fimDesc));
       var acoes = el("div", "ck-acao");
       if (C.presente) {
         var pr = el("a", "ck-ok"); pr.href = C.presente; pr.target = "_blank"; pr.rel = "noopener";
@@ -153,7 +163,65 @@
       caixa.appendChild(tt);
       if (p.desc) caixa.appendChild(el("p", "ck-desc", p.desc));
 
-      if (p.tipo === "escolha") {
+      if (p.tipo === "arquivos") {
+        var lim = p.max || 6;
+        var atuais = Array.isArray(st.r[p.id]) ? st.r[p.id].slice() : [];
+        var lista2 = el("div", "ck-arqs");
+        var enviarBtn = el("label", "ck-sec ck-subir");
+        var finp = el("input"); finp.type = "file"; finp.accept = "image/*"; finp.multiple = true; finp.hidden = true;
+        enviarBtn.appendChild(svg(ICO.subir, 2)); enviarBtn.appendChild(document.createTextNode("Escolher imagens")); enviarBtn.appendChild(finp);
+        var aviso = el("p", "ck-meta");
+        function guardaArqs() { st.r[p.id] = atuais.map(function (z) { return { id: z.id, nome: z.nome }; }); salvar(); progresso(); }
+        function desenhaArqs() {
+          lista2.textContent = "";
+          atuais.forEach(function (a, k) {
+            var it = el("div", "ck-arq");
+            if (a.thumb) { var im = el("img"); im.src = a.thumb; im.alt = ""; it.appendChild(im); }
+            else it.appendChild(svg(ICO.check, 2.4));
+            it.appendChild(el("span", "ck-arq-nome", a.nome || "Imagem " + (k + 1)));
+            var x = el("button", "ck-arq-x"); x.type = "button"; x.setAttribute("aria-label", "Remover imagem"); x.appendChild(svg(ICO.x, 2.4));
+            x.onclick = function () { atuais.splice(k, 1); guardaArqs(); desenhaArqs(); enviar(); };
+            it.appendChild(x); lista2.appendChild(it);
+          });
+          enviarBtn.hidden = atuais.length >= lim;
+        }
+        function reduzir(f) {
+          return new Promise(function (ok, falha) {
+            var im = new Image(); var u = URL.createObjectURL(f);
+            im.onload = function () {
+              function tela(max, q) { var k = Math.min(1, max / Math.max(im.width, im.height)); var c = document.createElement("canvas"); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); return c.toDataURL("image/jpeg", q); }
+              var r = { grande: tela(1400, .82), mini: tela(120, .6) }; URL.revokeObjectURL(u); ok(r);
+            };
+            im.onerror = function () { URL.revokeObjectURL(u); falha(new Error("imagem")); }; im.src = u;
+          });
+        }
+        function subir(f) {
+          return reduzir(f).then(function (d) {
+            return fetch(C.endpoint.replace(/\/$/, "") + (C.rotaArquivo || "/api/arquivo"), {
+              method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" },
+              body: JSON.stringify({ sid: st.sid, campo: p.id, nome: f.name.slice(0, 80), dados: d.grande }),
+            }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
+              atuais.push({ id: j.id, nome: f.name.slice(0, 80), thumb: d.mini }); guardaArqs(); desenhaArqs();
+            });
+          });
+        }
+        finp.onchange = function () {
+          var fs = Array.prototype.slice.call(finp.files, 0, lim - atuais.length); finp.value = "";
+          if (!fs.length) return;
+          if (!C.endpoint) { aviso.textContent = "O envio de imagens não está disponível agora."; return; }
+          aviso.textContent = "Enviando " + fs.length + (fs.length > 1 ? " imagens..." : " imagem...");
+          fs.reduce(function (pr, f) { return pr.then(function () { return subir(f); }); }, Promise.resolve())
+            .then(function () { aviso.textContent = ""; enviar(); }, function () { aviso.textContent = "Uma imagem não foi enviada. Tente de novo."; enviar(); });
+        };
+        caixa.appendChild(lista2); caixa.appendChild(enviarBtn); caixa.appendChild(aviso);
+        desenhaArqs();
+        var ok4 = botaoOk("OK", true); caixa.appendChild(ok4.w);
+        ok4.b.onclick = function () { atual.avancar(); };
+        atual = { avancar: function () {
+          if (p.obrig && !atuais.length) return erro(caixa, "Envie pelo menos uma imagem pra continuar");
+          ir(st.i + 1);
+        } };
+      } else if (p.tipo === "escolha") {
         var lista = el("div", "ck-opcoes"); lista.setAttribute("role", "radiogroup"); lista.setAttribute("aria-labelledby", tt.id);
         var botoes = [];
         p.opcoes.forEach(function (o, k) {

@@ -30,15 +30,13 @@ window.CHECKIN = {
 
     // Negócio e oferta
     { id: "negocio", tipo: "longo", titulo: "O que você faz? Conte do seu negócio ou trabalho.", obrig: true, ph: "Ex.: sou nutricionista e atendo online; tenho uma confeitaria em Goiânia..." },
-    { id: "oferta", tipo: "longo", titulo: "O que você vende hoje? Produtos, serviços e valores, se quiser.", obrig: true, ph: "Liste o principal primeiro" },
-    { id: "produto_foco", tipo: "longo", titulo: "Qual produto ou serviço você mais vende hoje, ou qual você mais quer vender?", desc: "Os roteiros vão puxar o público pra esse produto.", obrig: true, ph: "Nome, pra quem é e por que é o principal" },
-    { id: "historia_sucesso", tipo: "longo", titulo: "Conte uma história de sucesso desse produto ou serviço.", desc: "Um cliente real, o que ele vivia antes e o que mudou depois. Só o que for verdade e puder aparecer.", ph: "Pode deixar em branco se ainda não tiver" },
+    { id: "produto_foco", tipo: "longo", titulo: "O que você vende hoje? E qual produto ou serviço você mais vende, ou mais quer vender?", desc: "Os roteiros vão puxar o público pra esse produto principal.", obrig: true, ph: "Liste o que vende e diga qual é o principal" },
     { id: "transformacao", tipo: "longo", titulo: "Qual transformação quem compra de você quer alcançar?", desc: "O resultado que a pessoa deseja quando decide comprar.", obrig: true, ph: "Ex.: emagrecer sem dieta radical; organizar a vida financeira" },
     { id: "acao", tipo: "escolha", titulo: "Quando alguém gosta do seu conteúdo, qual é a ação mais valiosa pra você?", obrig: true,
       opcoes: ["Comprar um produto ou curso", "Chamar no WhatsApp ou Direct pra orçamento", "Agendar um atendimento ou consulta", "Ir até o meu espaço físico", "Seguir e acompanhar (ainda construindo audiência)", "Fechar parcerias e publis"] },
     { id: "publico", tipo: "longo", titulo: "Quem você quer atrair? Descreva a pessoa ideal que compra de você.", obrig: true, ph: "Quem é, o que vive, o que quer resolver" },
     { id: "diferencial", tipo: "longo", titulo: "Por que alguém escolheria você e não outra pessoa do seu nicho?", obrig: true },
-    { id: "provas", tipo: "longo", titulo: "Que provas reais você tem? Resultados, clientes, tempo de experiência, formação.", desc: "Só o que for verdade e puder aparecer. A gente não inventa nada.", ph: "Pode deixar em branco se ainda não tiver" },
+    { id: "provas", tipo: "longo", titulo: "Conte uma história de sucesso real de um cliente e as provas que você tem.", desc: "Como o cliente estava antes e o que mudou depois, resultados, tempo de experiência, formação. Só o que for verdade e puder aparecer.", ph: "Pode deixar em branco se ainda não tiver" },
 
     // Objetivo e momento (formulário do Vinícius)
     { id: "objetivo", tipo: "longo", titulo: "Qual é o seu objetivo com o Instagram?", obrig: true },

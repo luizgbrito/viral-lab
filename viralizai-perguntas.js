@@ -16,49 +16,37 @@ window.CHECKIN = {
     chip: "Plano Viralizaí",
     titulo: "Vamos montar o seu plano. ", destaque: "Me conta do seu perfil.",
     desc: "Com essas respostas a equipe analisa o seu Instagram, prepara o seu diagnóstico de perfil e escreve os seus 28 roteiros. Quanto mais completo, mais a entrega fica com a sua cara.",
-    meta: "Leva uns 10 minutos. Dá pra fechar e continuar depois.",
+    meta: "Leva uns 5 minutos. Dá pra fechar e continuar depois.",
     fimTitulo: "Recebido", fimDestaque: "Seu plano já está em preparação.",
     fimDesc: "A equipe vai analisar o seu perfil e preparar o seu diagnóstico e os seus 28 roteiros. Você recebe tudo pelo WhatsApp assim que estiver pronto.",
   },
 
   perguntas: [
-    // Identificação (formulário do Vinícius)
     { id: "nome", tipo: "texto", titulo: "Qual é o seu nome?", obrig: true, ph: "Seu nome" },
-    { id: "instagram", tipo: "texto", titulo: "Qual é o @ do seu perfil?", desc: "Deixe o perfil público até receber o diagnóstico, pra equipe conseguir analisar.", obrig: true, ph: "@seuperfil" },
-    { id: "email", tipo: "email", titulo: "Em qual e-mail você quer receber o seu diagnóstico?", obrig: true, ph: "nome@email.com" },
-    { id: "whatsapp", tipo: "texto", titulo: "Qual é o seu WhatsApp com DDD?", desc: "É por ele que a gente entrega o plano e acompanha os seus 14 primeiros dias.", obrig: true, ph: "(11) 91234-5678" },
-
-    // Negócio e oferta
-    { id: "negocio", tipo: "longo", titulo: "O que você faz? Conte do seu negócio ou trabalho.", obrig: true, ph: "Ex.: sou nutricionista e atendo online; tenho uma confeitaria em Goiânia..." },
-    { id: "produto_foco", tipo: "longo", titulo: "O que você vende hoje? E qual produto ou serviço você mais vende, ou mais quer vender?", desc: "Os roteiros vão puxar o público pra esse produto principal.", obrig: true, ph: "Liste o que vende e diga qual é o principal" },
-    { id: "transformacao", tipo: "longo", titulo: "Qual transformação quem compra de você quer alcançar?", desc: "O resultado que a pessoa deseja quando decide comprar.", obrig: true, ph: "Ex.: emagrecer sem dieta radical; organizar a vida financeira" },
-    { id: "acao", tipo: "escolha", titulo: "Quando alguém gosta do seu conteúdo, qual é a ação mais valiosa pra você?", obrig: true,
-      opcoes: ["Comprar um produto ou curso", "Chamar no WhatsApp ou Direct pra orçamento", "Agendar um atendimento ou consulta", "Ir até o meu espaço físico", "Seguir e acompanhar (ainda construindo audiência)", "Fechar parcerias e publis"] },
-    { id: "publico", tipo: "longo", titulo: "Quem você quer atrair? Descreva a pessoa ideal que compra de você.", obrig: true, ph: "Quem é, o que vive, o que quer resolver" },
-    { id: "diferencial", tipo: "longo", titulo: "Por que alguém escolheria você e não outra pessoa do seu nicho?", obrig: true },
-    { id: "provas", tipo: "longo", titulo: "Conte uma história de sucesso real de um cliente e as provas que você tem.", desc: "Como o cliente estava antes e o que mudou depois, resultados, tempo de experiência, formação. Só o que for verdade e puder aparecer.", ph: "Pode deixar em branco se ainda não tiver" },
-
-    // Objetivo e momento (formulário do Vinícius)
-    { id: "objetivo", tipo: "longo", titulo: "Qual é o seu objetivo com o Instagram?", obrig: true },
-    { id: "dificuldade", tipo: "longo", titulo: "Qual é a sua maior dificuldade com o Instagram hoje?", obrig: true },
-    { id: "momento", tipo: "escolha", titulo: "Como está a sua rotina de postagem hoje?", obrig: true,
-      opcoes: ["Posto todo dia ou quase", "Posto algumas vezes por semana", "Posto de vez em quando", "Parei e quero voltar", "Estou começando agora"] },
-    { id: "tempo_gravar", tipo: "escolha", titulo: "Quanto tempo por dia você consegue dedicar a gravar e postar?", obrig: true,
-      opcoes: ["Até 15 minutos", "De 15 a 30 minutos", "De 30 minutos a 1 hora", "Mais de 1 hora"] },
-
-    // Comunicação
+    { id: "instagram", tipo: "texto", titulo: "Qual é o @ do seu perfil?", obrig: true, ph: "@seuperfil" },
+    { id: "whatsapp", tipo: "texto", titulo: "Seu WhatsApp com DDD", desc: "É por ele que você recebe o plano e o acompanhamento.", obrig: true, ph: "(11) 91234-5678" },
+    { id: "negocio", tipo: "longo", titulo: "O que você faz e quem é o seu cliente ideal?", obrig: true, ph: "Ex.: nutricionista online para mulheres acima de 30 que querem emagrecer" },
+    { id: "produto_foco", tipo: "longo", titulo: "Qual produto ou serviço você mais vende, ou mais quer vender?", obrig: true },
+    { id: "transformacao", tipo: "longo", titulo: "Que transformação o seu cliente busca quando compra de você?", obrig: true },
+    { id: "provas", tipo: "longo", titulo: "Por que escolhem você? Conte uma história real de cliente ou resultado.", desc: "Só o que for verdade e puder aparecer.", ph: "Pode deixar em branco se ainda não tiver" },
+    { id: "objetivo", tipo: "longo", titulo: "Qual é o seu objetivo com o Instagram e o que mais te trava hoje?", obrig: true },
+    { id: "momento", tipo: "escolha", titulo: "Como está a sua rotina de postagem?", obrig: true,
+      opcoes: ["Posto todo dia ou quase", "Algumas vezes por semana", "De vez em quando", "Parei e quero voltar", "Estou começando agora"] },
+    { id: "tempo_gravar", tipo: "escolha", titulo: "Quanto tempo por dia você tem pra gravar e postar?", obrig: true,
+      opcoes: ["Até 15 minutos", "15 a 30 minutos", "30 minutos a 1 hora", "Mais de 1 hora"] },
     { id: "aparecer", tipo: "escolha", titulo: "Como você se sente aparecendo em vídeo?", obrig: true,
-      opcoes: ["Gravo falando pra câmera tranquilo", "Gravo, mas travo e regravo muito", "Prefiro narrar sem mostrar o rosto", "Não quero aparecer de jeito nenhum"] },
-    { id: "tom", tipo: "longo", titulo: "Como é o seu jeito de falar? Como você quer soar nos vídeos?", ph: "Ex.: direto e engraçado; calmo e técnico; próximo, como amiga..." },
-    { id: "formatos", tipo: "longo", titulo: "Que tipos de vídeo você gosta de fazer, ou já funcionaram pra você?", ph: "Ex.: tela dividida, bastidores, dicas rápidas, react..." },
-    { id: "referencias", tipo: "longo", titulo: "Quais perfis você admira ou usa de referência?", ph: "@perfil1, @perfil2..." },
-    { id: "restricoes", tipo: "longo", titulo: "Tem algo que você não pode ou não quer falar ou mostrar?", desc: "Regras da sua profissão (conselhos de classe), clientes, família, temas que prefere evitar.", ph: "Ex.: não posso mostrar antes e depois de pacientes" },
-
-    // Prints (o perfil pode estar privado ou a análise pode não ver tudo)
-    { id: "prints", tipo: "arquivos", max: 6, titulo: "Envie prints do seu perfil.", desc: "O topo do perfil (foto, nome, bio e destaques) e, se puder, a tela de Insights dos últimos 30 dias. Até 6 imagens.", obrig: true },
-
-    // Expectativa (formulário do Vinícius)
-    { id: "expectativa", tipo: "longo", titulo: "O que você espera do seu diagnóstico e dos seus roteiros?", obrig: true },
-    { id: "aberto", tipo: "longo", titulo: "Quer contar mais alguma coisa pra equipe?" },
+      opcoes: ["Gravo falando pra câmera tranquilo", "Gravo, mas travo e regravo muito", "Prefiro narrar sem mostrar o rosto", "Não quero aparecer"] },
+    { id: "tom", tipo: "longo", titulo: "Como você fala? Cite também perfis que te inspiram.", ph: "Ex.: direto e engraçado. Gosto do @perfil1 e @perfil2" },
+    { id: "restricoes", tipo: "longo", titulo: "Tem algo que você não pode ou não quer mostrar?", desc: "Regras da sua profissão, clientes, família, temas a evitar.", ph: "Pode deixar em branco" },
+    { id: "prints", tipo: "arquivos", max: 10, obrig: true, titulo: "Agora os prints do seu perfil.",
+      desc: "São eles que a equipe analisa. Tire print de tela no celular e envie até 10 imagens:",
+      guia: [
+        ["Topo do perfil", "Foto, nome, bio, números de seguidores e destaques."],
+        ["Feed", "A grade com os últimos posts, rolando um pouco."],
+        ["Painel profissional", "Visão geral dos últimos 30 dias: contas alcançadas e engajadas."],
+        ["Seu público", "Seguidores: idade, gênero e principais cidades."],
+        ["Insights de 2 Reels", "O que mais performou e um recente: toque no Reel e em Ver insights."],
+        ["Link da bio aberto", "A página ou o WhatsApp que abre quando alguém clica."],
+      ] },
   ],
 };

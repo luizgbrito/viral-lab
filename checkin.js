@@ -165,6 +165,11 @@
 
       if (p.tipo === "arquivos") {
         var lim = p.max || 6;
+        if (p.guia) {
+          var gl = el("ol", "ck-guia");
+          p.guia.forEach(function (g, k) { var li = el("li"); li.appendChild(el("span", "ck-guia-n", String(k + 1))); var tx = el("span"); tx.appendChild(el("strong", null, g[0])); if (g[1]) tx.appendChild(el("small", null, g[1])); li.appendChild(tx); gl.appendChild(li); });
+          caixa.appendChild(gl);
+        }
         var atuais = Array.isArray(st.r[p.id]) ? st.r[p.id].slice() : [];
         var lista2 = el("div", "ck-arqs");
         var enviarBtn = el("label", "ck-sec ck-subir");
@@ -192,7 +197,7 @@
               function tela(max, q) { var k = Math.min(1, max / Math.max(im.width, im.height)); var c = document.createElement("canvas"); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); return c.toDataURL("image/jpeg", q); }
               var r = { grande: tela(1400, .82), mini: tela(120, .6) }; URL.revokeObjectURL(u); ok(r);
             };
-            im.onerror = function () { URL.revokeObjectURL(u); falha(new Error("imagem")); }; im.src = u;
+            im.onerror = function () { URL.revokeObjectURL(u); falha(new Error("formato")); }; im.src = u;
           });
         }
         function subir(f) {
@@ -200,7 +205,7 @@
             return fetch(C.endpoint.replace(/\/$/, "") + (C.rotaArquivo || "/api/arquivo"), {
               method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" },
               body: JSON.stringify({ sid: st.sid, campo: p.id, nome: f.name.slice(0, 80), dados: d.grande }),
-            }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
+            }).then(function (r) { if (!r.ok) throw new Error("envio " + r.status); return r.json(); }).then(function (j) {
               atuais.push({ id: j.id, nome: f.name.slice(0, 80), thumb: d.mini }); guardaArqs(); desenhaArqs();
             });
           });
@@ -211,7 +216,10 @@
           if (!C.endpoint) { aviso.textContent = "O envio de imagens não está disponível agora."; return; }
           aviso.textContent = "Enviando " + fs.length + (fs.length > 1 ? " imagens..." : " imagem...");
           fs.reduce(function (pr, f) { return pr.then(function () { return subir(f); }); }, Promise.resolve())
-            .then(function () { aviso.textContent = ""; enviar(); }, function () { aviso.textContent = "Uma imagem não foi enviada. Tente de novo."; enviar(); });
+            .then(function () { aviso.textContent = ""; enviar(); }, function (e) {
+              aviso.textContent = e && e.message === "formato" ? "Não consegui abrir essa imagem. Envie um print de tela (JPG ou PNG)." : "Não deu pra enviar agora. Confira a internet e tente de novo.";
+              enviar();
+            });
         };
         caixa.appendChild(lista2); caixa.appendChild(enviarBtn); caixa.appendChild(aviso);
         desenhaArqs();
@@ -289,7 +297,7 @@
     Array.prototype.forEach.call(palco.children, function (velha) {
       if (velha.classList.contains("saindo")) return;
       velha.classList.add("saindo", dir > 0 ? "vai-cima" : "vai-baixo");
-      setTimeout(function () { if (velha.parentNode) velha.remove(); }, 360);
+      setTimeout(function () { if (velha.parentNode) velha.remove(); }, 190);
     });
     palco.appendChild(caixa);
     palco.scrollTop = 0;

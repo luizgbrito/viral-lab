@@ -72,15 +72,17 @@ html.ck-aberto, html.ck-aberto body { overflow: hidden; }
   width: min(680px, 100%);
   margin: auto;
   padding: 32px 22px 110px;
-  animation: ck-entra .5s var(--ez, ease) both;
+  animation: ck-entra .42s var(--ez, ease) .17s both;
 }
+/* Troca em sequência: a tela antiga sai rápido e só então a nova entra (sem encavalar) */
 .ck-tela.vem-cima { animation-name: ck-entra-cima; }
-.ck-tela.vai-cima { animation: ck-sai-cima .35s ease both; pointer-events: none; }
-.ck-tela.vai-baixo { animation: ck-sai-baixo .35s ease both; pointer-events: none; }
-@keyframes ck-entra { from { opacity: 0; transform: translateY(36px); } }
-@keyframes ck-entra-cima { from { opacity: 0; transform: translateY(-36px); } }
-@keyframes ck-sai-cima { to { opacity: 0; transform: translateY(-40px); } }
-@keyframes ck-sai-baixo { to { opacity: 0; transform: translateY(40px); } }
+.ck-tela.vai-cima { animation: ck-sai-cima .18s ease-in both; pointer-events: none; }
+.ck-tela.vai-baixo { animation: ck-sai-baixo .18s ease-in both; pointer-events: none; }
+@keyframes ck-entra { from { opacity: 0; transform: translateY(18px); } }
+@keyframes ck-entra-cima { from { opacity: 0; transform: translateY(-18px); } }
+@keyframes ck-sai-cima { to { opacity: 0; transform: translateY(-14px); } }
+@keyframes ck-sai-baixo { to { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) { .ck-tela, .ck-tela.vai-cima, .ck-tela.vai-baixo { animation-duration: .01s; animation-delay: 0s; } }
 
 .ck-abertura { text-align: center; }
 .ck-chip {
@@ -220,3 +222,10 @@ textarea.ck-campo { min-height: 48px; line-height: 1.4; }
 .ck-arq-x svg { width: 15px; height: 15px; }
 .ck-subir { margin-top: 12px; cursor: pointer; }
 .ck-subir svg { width: 17px; height: 17px; }
+
+/* Guia de prints */
+.ck-guia { list-style: none; margin: 18px 0 4px; padding: 0; display: grid; gap: 8px; max-width: 560px; }
+.ck-guia li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border-radius: 10px; background: #ffffff07; border: 1px solid #ffffff14; }
+.ck-guia-n { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #16d97c26; color: #3ee896; font-size: .78rem; font-weight: 700; }
+.ck-guia strong { display: block; font-size: .93rem; color: #f2f2f2; font-weight: 600; }
+.ck-guia small { display: block; font-size: .8rem; color: #9a9a9a; margin-top: 2px; line-height: 1.4; }

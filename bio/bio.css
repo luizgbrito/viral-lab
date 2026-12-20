@@ -446,3 +446,104 @@
   .bio #perguntas summary { padding-left: 0; }
   .bio #vinicius .numeros-jube { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 }
+
+/* ===================================================================
+   PÁGINA DE VENDAS (dez/2026): vídeo na abertura, CTA verde, prova cedo
+   e cartões onde a pessoa decide (dor, passos, presentes, oferta, garantia).
+   =================================================================== */
+.bio { --verde: #16d97c; --bio-acento: #3ee896; --cartao: linear-gradient(150deg, #1d1d1d, #121212 75%); }
+
+.bio a.principal, .bio a.principal:hover {
+  border-color: #27c46f;
+  background: linear-gradient(180deg, #1fb565, #0f8d48);
+  color: #fff;
+  text-shadow: 0 1px 2px #0005;
+  box-shadow: 0 14px 34px -12px #16d97c80, inset 0 1px 0 #ffffff47;
+}
+.bio a.principal:hover { background: linear-gradient(180deg, #23c470, #109a4f); }
+.bio .botao.principal, .bio .bio-hero-acao a.principal { border-radius: 14px; font-weight: 650; }
+
+.bio-hero { background: radial-gradient(60% 70% at 78% 40%, #16d97c17, transparent 70%), linear-gradient(#151515, #0a0a0a); }
+.bio-hero-conteudo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+  grid-template-areas: "texto video" "acao video";
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(32px, 6vw, 96px);
+  row-gap: 28px;
+  padding-block: clamp(32px, 5vw, 64px);
+}
+.bio-hero-texto { grid-area: texto; align-self: end; }
+.bio-vsl { grid-area: video; width: 100%; }
+.bio-hero-acao { grid-area: acao; }
+.bio-hero-acao .botao { margin-inline: 0; }
+.bio-hero-acao .hero-confianca { justify-content: flex-start; }
+@media (min-width: 861px) {
+  .bio-hero-conteudo { grid-template-rows: 1fr 1fr; }
+  .bio .bio-hero-acao .botao { min-width: 340px; }
+}
+.bio .faixa-corrida { margin-block: 0; }
+.bio .bloco-lab { border-top: 0; }
+
+/* Dor */
+.bio .bio-colunas-texto .celula, .bio .bio-conceitos .celula, .bio #metodo .etapas-lab li, .bio .garantia-lab {
+  padding: clamp(20px, 2.6vw, 30px);
+  border: 1px solid #ffffff1c;
+  border-radius: 20px;
+  background: var(--cartao);
+}
+.bio .bio-conceitos h3 .icone, .bio .sintomas-lab .icone { color: var(--verde); }
+.bio .sintomas-lab .icone { color: #ffb547; }
+
+/* Passos */
+.bio #metodo .etapas-lab { gap: 16px; }
+.bio #metodo .etapas-lab li::before, .bio #metodo .etapas-lab li.em-entrada::before { color: var(--verde); font-weight: 600; }
+
+/* Chamadas no meio da leitura */
+.bio-chamada { display: grid; justify-items: center; gap: 18px; padding-block: 8px clamp(28px, 5vw, 56px); text-align: center; }
+.bio-chamada p { max-width: 34ch; color: var(--branco); font: 550 clamp(1.1rem, 2.4vw, 1.4rem)/1.3 "Geist", sans-serif; letter-spacing: -.025em; text-wrap: balance; }
+
+/* Oferta e garantia */
+.bio .bio-oferta-layout .oferta-lab {
+  width: 100%;
+  padding: clamp(22px, 3vw, 38px);
+  border: 1px solid #16d97c66;
+  border-radius: 26px;
+  background: radial-gradient(90% 45% at 50% 0, #16d97c1f, transparent), #131313;
+  box-shadow: 0 30px 80px -30px #16d97c59;
+}
+.bio .bio-oferta-entrega .lista-oferta li::before { background-color: var(--verde); }
+.bio .selos-compra .icone { color: var(--verde); }
+.bio-ancora { text-align: center; color: var(--cinza); font-size: .95rem; }
+.bio-ancora strong { color: var(--bio-acento); }
+.bio .ingresso-lab { margin-top: 16px; }
+.bio .valor-presente { background: #0f8d48; color: #fff; }
+.bio .valor-presente s { opacity: .8; }
+.bio .bio-presentes .celula { padding: clamp(20px, 2.6vw, 28px); border: 1px solid #00000014; border-radius: 20px; background: #fff; }
+
+@media (max-width: 860px) {
+  .bio-hero-conteudo {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "texto" "video" "acao";
+    grid-template-rows: none;
+    row-gap: 20px;
+    padding-block: 22px 34px;
+  }
+  .bio-hero-texto { display: grid; justify-items: center; text-align: center; }
+  .bio-hero h1 { max-width: 20ch; font-size: clamp(1.72rem, 7.4vw, 3rem); }
+  .bio-hero .hero-sub { font-size: .95rem; }
+  .bio-hero-acao { text-align: center; }
+  .bio .bio-hero-acao .botao { width: min(100%, 400px); margin-inline: auto; }
+  .bio-hero-acao .hero-confianca { justify-content: center; }
+  .bio-chamada .botao { width: min(100%, 400px); }
+}
+/* O id do body garante estes estilos sobre as composições abertas acima. */
+#inicio.bio .bio-colunas-texto .celula, #inicio.bio .bio-conceitos .celula {
+  padding: clamp(20px, 2.6vw, 30px);
+  border: 1px solid #ffffff1c;
+  border-radius: 20px;
+  background: var(--cartao);
+}
+#inicio.bio .valor-presente { display: inline-flex; gap: 6px; margin-block: 8px 14px; padding: 5px 10px; }
+#inicio.bio .valor-presente s { color: #fff; }
+@media (min-width: 861px) { #inicio.bio .bio-hero-acao .botao { margin-inline: 0; } }

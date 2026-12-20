@@ -1497,9 +1497,5 @@ html:has(.secao-clara), .vendas:has(.secao-clara) { overflow-x: clip; }
 /* Faixa corrida e selos do topo com um pouco mais de presença */
 .longa .faixa-corrida { background: linear-gradient(90deg, #16d97c0a, #ffffff06 50%, #16d97c0a); }
 
-/* /vsl e /org: player do VTurb. O botão dele nasce fora do vídeo, então a moldura fica no player e nada é cortado */
-.quadro-vturb { position: relative; width: min(100%, 400px); }
-.quadro-vturb vturb-smartplayer { border-radius: 24px; overflow: hidden; box-shadow: 0 34px 80px -28px #000, 0 0 0 1px #454545, 0 0 0 7px #ffffff06; }
-@media (max-width: 600px) { .quadro-vturb { width: min(340px, 100%); } .quadro-vturb vturb-smartplayer { border-radius: 20px; } }
-.quadro-vturb vturb-smartplayer { background: #0e0e0e; }
-.quadro-vturb .smartplayer-anchor-button { font-family: "Geist", system-ui, sans-serif !important; font-size: clamp(.8rem, 4vw, 1rem) !important; letter-spacing: 0 !important; white-space: nowrap; padding-inline: 20px !important; }
+/* /vsl e /org: embed do VTurb sem moldura */
+.quadro-vturb { width: 100%; }

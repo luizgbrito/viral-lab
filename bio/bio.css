@@ -551,3 +551,5 @@
 #inicio .bio-hero h1 { max-width: 22ch; font-size: clamp(2.1rem, 3.5vw, 3.15rem); font-weight: 600; letter-spacing: -.05em; }
 .bio-hero .hero-sub strong { color: var(--branco); font-weight: 600; }
 @media (max-width: 860px) { #inicio .bio-hero h1 { max-width: 25ch; font-size: clamp(1.5rem, 6.7vw, 2.5rem); line-height: 1.1; } }
+.bio-condicao { margin-top: 10px; font-size: .8rem; }
+.bio .bio-condicao a { color: #a9a9a9; text-decoration: underline; text-underline-offset: .25em; }

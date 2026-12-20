@@ -550,4 +550,4 @@
 /* Headline longa: cabe inteira acima do vídeo. */
 #inicio .bio-hero h1 { max-width: 22ch; font-size: clamp(2.1rem, 3.5vw, 3.15rem); font-weight: 600; letter-spacing: -.05em; }
 .bio-hero .hero-sub strong { color: var(--branco); font-weight: 600; }
-@media (max-width: 860px) { #inicio .bio-hero h1 { max-width: 25ch; font-size: clamp(1.5rem, 6.7vw, 2.5rem); line-height: 1.1; } }
+@media (max-width: 860px) { #inicio .bio-hero h1 { max-width: 27ch; font-size: clamp(1.4rem, 6.3vw, 2.5rem); line-height: 1.1; } }

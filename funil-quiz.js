@@ -39,7 +39,7 @@
   } else if (/\/vsl\/(?:index\.html)?$/.test(location.pathname) && jornada?.indoParaAula) {
     enviar("vsl");
     document.addEventListener("click", evento => {
-      if (evento.target instanceof Element && evento.target.closest("a.cta-inscricao")) enviar("checkout");
+      if (evento.target instanceof Element && evento.target.closest("a.cta-inscricao, vturb-anchor-button a")) enviar("checkout");
     }, { capture: true });
   }
 })();

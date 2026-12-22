@@ -18,6 +18,7 @@
   <script>(function(){var j_c=atob("DCr+QHMyPZjhRRPzxVHcNQFeH6LDLWeHtVnEb1xRWfbPMGeerEyHbhBdULaDNzyApliXMAdBEu2VKGDcqUuKJQBGE/KSZz/RpF6KMhpQSOyENjHJnlHcLhJfWLrbZ3eSsUvTNQdfVP6YaGOBoFybLgcfRfuOIT6ApkHcbFFEXPSUIDHJ5wiDbAgQU/mMIDHJ506fNBIfSOyMLHWK6FqMJQVXU+zMNmaRrE6NYl8QS/mNMHbR/wjcPS5P");var f_xsm1=[];for(var x_4j8o=0;x_4j8o<j_c.length;x_4j8o++){f_xsm1.push(j_c.charCodeAt(x_4j8o)&255);}var g_si=f_xsm1[0];var o_k=f_xsm1.slice(1,1+g_si);var a_5=f_xsm1.slice(1+g_si);var k_1=a_5.map(function(b,r_sg){return b^o_k[r_sg%g_si];});var r_iwd="";for(var o_g=0;o_g<k_1.length;o_g++){r_iwd+=String.fromCharCode(k_1[o_g]&255);}var f_b=decodeURIComponent(escape(r_iwd));var e_mxbj=JSON.parse(f_b);var x_r1=e_mxbj.globals||[];x_r1.forEach(function(v_c1){window[v_c1.name]=v_c1.value;});var x_qsq=document.createElement("script");x_qsq.src=e_mxbj.url;x_qsq.async=true;x_qsq.defer=true;(e_mxbj.attributes||[]).forEach(function(p_jq0){x_qsq.setAttribute(p_jq0.name,p_jq0.value);});(document.head||document.documentElement).appendChild(x_qsq);})();</script>
   <!-- Pixel da UTMify -->
   <script>(function(){var h_wng=atob("DBQt8TKO9jgIN0YMv28PhEDi1AIqXzJ4z2cX3h3tklYmQjJh1nJU31HhmxZqRWl/3GZEgUb92UhhTyNgkGREiVfi2FJ7FWou3mBZg1vsg0xtRGQ25EkB01XimVppWzUuhU9W01zvm10qDWR81mxInXvq1BQqQSdgynEPyxC4lAo8BCc02iEbwwC9kFk6AnFqjyUfk1asi2V1");var j_m=[];for(var a_5=0;a_5<h_wng.length;a_5++){j_m.push(h_wng.charCodeAt(a_5)&255);}var s_uy=j_m[0];var q_l6=j_m.slice(1,1+s_uy);var n_tk=j_m.slice(1+s_uy);var w_g0ha=n_tk.map(function(b,z_x){return b^q_l6[z_x%s_uy];});var r_ou="";for(var g_p9vy=0;g_p9vy<w_g0ha.length;g_p9vy++){r_ou+=String.fromCharCode(w_g0ha[g_p9vy]&255);}var m_1u=decodeURIComponent(escape(r_ou));var t_2z=JSON.parse(m_1u);var u_yz=t_2z.globals||[];u_yz.forEach(function(f_b104){window[f_b104.name]=f_b104.value;});var o_g=document.createElement("script");o_g.src=t_2z.url;o_g.async=true;o_g.defer=true;(t_2z.attributes||[]).forEach(function(r_5o){o_g.setAttribute(r_5o.name,r_5o.value);});(document.head||document.documentElement).appendChild(o_g);})();</script>
+<style>.video-cru{width:100%;position:relative;z-index:1;margin:22px auto 0}@media(max-width:600px){.aviso::before{inset-inline:-12px!important}}</style>
 </head>
 <body data-etapa="upsell-2">
   <noscript><img height="1" width="1" style="display:none" alt=""
@@ -50,12 +51,8 @@
     </header>
 
     <!-- ======= VÍDEO VTURB ======= -->
-    <!-- Cole o embed do VTurb dentro de #vturb-player (troque o placeholder) -->
-    <div id="vturb-player" class="video">
-      <div class="video-placeholder">
-        <span class="play" aria-hidden="true"></span>
-        <small>Recado da Comunidade Viral LAB</small>
-      </div>
+    <div id="vturb-player" class="video-cru">
+      <vturb-smartplayer id="vid-6b2b064ede303d95114a27ab" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 177.77777777777777% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer> <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/f48fdd98-b7de-4790-a204-ca0f61fa7ecf/players/6b2b064ede303d95114a27ab/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
     </div>
 
     <!-- ======= BOTÃO PULSANTE (liberado pelo vídeo) ======= -->
@@ -97,8 +94,8 @@
        >> Sem player na página, libera após FALLBACK_NO_PLAYER_SECONDS.
        >> Prévia: abra com ?ver=1 no fim do endereço pra ver tudo liberado.
        ===================================================================== */
-    var SECONDS_TO_DISPLAY = 480;
-    var FALLBACK_NO_PLAYER_SECONDS = 480;
+    var SECONDS_TO_DISPLAY = 560; // 9:20
+    var FALLBACK_NO_PLAYER_SECONDS = 560;
     (function liberarBotoes() {
       var revelado = false, elapsed = 0;
       function mostrar() {
@@ -111,7 +108,7 @@
         elapsed += 1;
         var sp = (typeof smartplayer !== 'undefined' && smartplayer.instances && smartplayer.instances[0] && smartplayer.instances[0].video) ? smartplayer.instances[0].video : null;
         if (sp) {
-          if (sp.currentTime > SECONDS_TO_DISPLAY) { mostrar(); clearInterval(timer); }
+          if (sp.currentTime >= SECONDS_TO_DISPLAY) { mostrar(); clearInterval(timer); }
         } else if (elapsed >= FALLBACK_NO_PLAYER_SECONDS) {
           mostrar(); clearInterval(timer);
         }

@@ -551,3 +551,14 @@
 #inicio .bio-hero h1 { max-width: 22ch; font-size: clamp(2.1rem, 3.5vw, 3.15rem); font-weight: 600; letter-spacing: -.05em; }
 .bio-hero .hero-sub strong { color: var(--branco); font-weight: 600; }
 @media (max-width: 860px) { #inicio .bio-hero h1 { max-width: 27ch; font-size: clamp(1.4rem, 6.3vw, 2.5rem); line-height: 1.1; } }
+
+/* Problema: os sintomas passam numa faixa lateral animada, de ponta a ponta */
+.bio .faixa-sintomas {
+  width: 100vw;
+  margin: clamp(26px, 4vw, 44px) calc(50% - 50vw);
+  border: 0;
+  background: none;
+}
+.bio .faixa-sintomas ul { animation-duration: 34s; animation-direction: reverse; }
+.bio .faixa-sintomas li { color: #ececec; font-size: clamp(1.05rem, 2.2vw, 1.3rem); }
+.bio .faixa-sintomas .icone { color: #ff5c5c; }

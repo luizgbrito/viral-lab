@@ -562,3 +562,13 @@
 .bio .faixa-sintomas ul { animation-duration: 34s; animation-direction: reverse; }
 .bio .faixa-sintomas li { color: #ececec; font-size: clamp(1.05rem, 2.2vw, 1.3rem); }
 .bio .faixa-sintomas .icone { color: #ff5c5c; }
+
+/* Ícones sólidos: nos cards entram num bloco verde, com mais presença */
+.bio .icone { width: 1.2em; height: 1.2em; vertical-align: -.2em; }
+.bio h3.com-icone { gap: 12px; }
+.bio h3.com-icone > .icone {
+  box-sizing: border-box; width: 42px; height: 42px; padding: 10px; margin: 0;
+  border-radius: 12px; color: #3ee896;
+  background: linear-gradient(160deg, #16d97c38, #16d97c12);
+}
+.bio .secao-clara h3.com-icone > .icone { color: #0b9a55; background: #16d97c24; }

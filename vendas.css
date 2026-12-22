@@ -1499,3 +1499,8 @@ html:has(.secao-clara), .vendas:has(.secao-clara) { overflow-x: clip; }
 
 /* /vsl e /org: embed do VTurb sem moldura */
 .quadro-vturb { width: 100%; }
+
+/* /longa: ícones sólidos em SVG */
+.longa svg.icone { width: 1.2em; height: 1.2em; }
+.longa .celula h3.com-icone svg.icone { box-sizing: border-box; width: 42px; height: 42px; padding: 10px; border: 0; background: linear-gradient(160deg, #16d97c38, #16d97c12); }
+.longa .secao-clara .celula h3.com-icone svg.icone { background: #16d97c24; }

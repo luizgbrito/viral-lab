@@ -5,10 +5,10 @@ export const etapas = {
     delayAtivo: false,
     encerramentoDaAula: "",
     // Variações da VSL: R$ 197,00 e 12x de R$ 20,38 ou R$ 297,00 e 12x de R$ 30,72.
-    preco: "R$ 197,00",
-    parcelamento: { vezes: 12, valor: "R$ 20,38" },
+    preco: "R$ 297,00",
+    parcelamento: { vezes: 12, valor: "R$ 30,72" },
     garantia: "",
-    links: { checkout: "https://pay.hub.la/8CLWcvoD1Ng9jJx9Y083" },
+    links: { checkout: "https://pay.hubla.com.br/aev6eG5ayliHCkPFCqur" },
   },
   upsell: {
     video: "",

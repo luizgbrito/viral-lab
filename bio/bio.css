@@ -563,12 +563,37 @@
 .bio .faixa-sintomas li { color: #ececec; font-size: clamp(1.05rem, 2.2vw, 1.3rem); }
 .bio .faixa-sintomas .icone { color: #ff5c5c; }
 
-/* Ícones sólidos: nos cards entram num bloco verde, com mais presença */
-.bio .icone { width: 1.2em; height: 1.2em; vertical-align: -.2em; }
-.bio h3.com-icone { gap: 12px; }
-.bio h3.com-icone > .icone {
-  box-sizing: border-box; width: 42px; height: 42px; padding: 10px; margin: 0;
-  border-radius: 12px; color: #3ee896;
-  background: linear-gradient(160deg, #16d97c38, #16d97c12);
+/* Ícones retos e grosseiros, sem canto arredondado */
+.bio .icone { width: 1.25em; height: 1.25em; vertical-align: -.22em; stroke: none; }
+.bio h3.com-icone { gap: 14px; }
+.bio h3.com-icone > .icone { width: 30px; height: 30px; color: #3ee896; }
+.bio .secao-clara h3.com-icone > .icone { color: #0b9a55; }
+.bio .trajetoria-lab .icone { width: 26px; height: 26px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: #3ee896; }
+.bio .lista-oferta li::before {
+  border-radius: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.2 10.3 4.200 12.500 10 18.300 20 7.900 17.800 5.800 10 13.900Z' fill='%230a0a0a'/%3E%3C/svg%3E") center / 100% no-repeat, #16d97c;
 }
-.bio .secao-clara h3.com-icone > .icone { color: #0b9a55; background: #16d97c24; }
+
+/* Nenhuma linha entre uma seção e outra */
+#inicio.bio :is(section, .rodape-lab, .faixa-corrida, .bio-atalhos, .bio-chamada, .bio-depoimentos, .demonstracao-lab, .bio-hero) { border-top: 0; border-bottom: 0; }
+
+/* Oferta: entregáveis, preço e botão no mesmo card */
+.bio #titulo-oferta { max-width: 20ch; margin-inline: auto; text-align: center; }
+.bio #oferta .oferta-lab {
+  width: min(100%, 940px);
+  margin: clamp(26px, 4vw, 44px) auto 0;
+  padding: clamp(24px, 4vw, 48px) clamp(18px, 4vw, 52px);
+  border: 1px solid #16d97c66;
+  border-radius: 26px;
+  background: radial-gradient(90% 45% at 50% 0, #16d97c1f, transparent), #131313;
+  box-shadow: 0 30px 80px -30px #16d97c59;
+}
+.bio #oferta .logo-oferta { margin-bottom: clamp(22px, 3vw, 34px); }
+.bio #oferta .lista-oferta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 36px; margin: 0 0 clamp(28px, 4vw, 40px); }
+.bio #oferta .lista-oferta > li { padding: 0; border: 0; color: var(--cinza); }
+.bio #oferta .lista-oferta strong { font-weight: 600; }
+.bio #oferta .ingresso-lab { width: min(100%, 580px); margin-inline: auto; block-size: clamp(172px, 24vw, 214px); }
+.bio #oferta .preco-parcelado { flex-wrap: nowrap; white-space: nowrap; font-size: clamp(2.6rem, 13.4vw, 5.6rem); font-weight: 800; letter-spacing: -.06em; }
+.bio #oferta .preco-parcelado strong { font-weight: 800; }
+.bio #oferta .preco-parcelado span { font-size: .42em; font-weight: 800; letter-spacing: -.03em; }
+@media (max-width: 700px) { .bio #oferta .lista-oferta { grid-template-columns: minmax(0, 1fr); gap: 16px; } }

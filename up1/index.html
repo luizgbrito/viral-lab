@@ -93,20 +93,36 @@
     var SECONDS_TO_DISPLAY = 530; // 8:50
     var FALLBACK_NO_PLAYER_SECONDS = 530;
     (function liberarBotoes() {
-      var revelado = false, elapsed = 0;
+      var CHAVE = 'viral-lab-liberado-up1-' + SECONDS_TO_DISPLAY;
+      var revelado = false, elapsed = 0, ouvindo = false, timer = null;
       function mostrar() {
         if (revelado) return;
         revelado = true;
+        clearInterval(timer);
         document.querySelectorAll('.esconder').forEach(function (el) { el.classList.remove('esconder'); el.classList.add('revelado'); });
       }
+      /* Chegou no tempo do vídeo: libera e guarda, pra continuar liberado se a pessoa recarregar */
+      function chegou() {
+        if (revelado) return;
+        mostrar();
+        try { localStorage.setItem(CHAVE, '1'); } catch (e) {}
+      }
+      function conferir(t) { if (Number(t) >= SECONDS_TO_DISPLAY) chegou(); }
       if (new URLSearchParams(location.search).get('ver') === '1') { mostrar(); return; }
-      var timer = setInterval(function () {
+      try { if (localStorage.getItem(CHAVE) === '1') { mostrar(); return; } } catch (e) {}
+      timer = setInterval(function () {
         elapsed += 1;
-        var sp = (typeof smartplayer !== 'undefined' && smartplayer.instances && smartplayer.instances[0] && smartplayer.instances[0].video) ? smartplayer.instances[0].video : null;
+        var el = document.querySelector('vturb-smartplayer');
+        var sp = (typeof smartplayer !== 'undefined' && smartplayer.instances && smartplayer.instances[0]) || null;
+        if (el && !ouvindo) {
+          ouvindo = true;
+          el.addEventListener('video:timeupdate', function (ev) { conferir(ev.detail && ev.detail.time); });
+        }
         if (sp) {
-          if (sp.currentTime >= SECONDS_TO_DISPLAY) { mostrar(); clearInterval(timer); }
+          if (sp.video) conferir(sp.video.currentTime);
+          try { if (el && !el.inSmartAutoPlay) conferir(el.currentTime); } catch (e) {}
         } else if (elapsed >= FALLBACK_NO_PLAYER_SECONDS) {
-          mostrar(); clearInterval(timer);
+          mostrar();
         }
       }, 1000);
     })();

@@ -49,8 +49,10 @@
     })[letra]);
   }
 
-  function evento(nome, dados) {
+  // O pixel é o da UTMify e chega um pouco depois da página: o evento espera por ele, por até 10 segundos.
+  function evento(nome, dados, tentativa = 0) {
     if (typeof window.fbq === "function") window.fbq("trackCustom", nome, dados);
+    else if (tentativa < 20) setTimeout(() => evento(nome, dados, tentativa + 1), 500);
   }
 
   function salvar() {

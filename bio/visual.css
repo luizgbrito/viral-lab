@@ -1,4 +1,4 @@
-/* Visual da /bio: grade fina, blocos retos colados e cromo. Carrega depois do bio.css. */
+/* Visual da /bio: grade fina, cartões arredondados com fio e cromo. Carrega depois do bio.css. */
 :root{--fio:#ffffff1c;--fio2:#ffffff30;--tinta:#0a0a0a;--tinta1:#121212;--papel:#fafafa;--papel1:#cfcfcf}
 html{background:var(--tinta)}
 body{background:none!important;color:var(--papel)}
@@ -15,12 +15,11 @@ h2{font-size:clamp(28px,3vw,42px);max-width:24ch}
 .bar h2{font-size:clamp(28px,3vw,42px)}
 h3{font-size:20px;letter-spacing:-.015em;line-height:1.3}
 h3,h3 *{font-weight:600!important}
-h1 em,h2 em,h1 em .palavra,h2 em .palavra{background:linear-gradient(180deg,#4bf0a0 12%,#16d97c 48%,#0d7f4a 96%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2 em,h2 em .palavra{background:linear-gradient(180deg,#d9d9d9 15%,#7d7d7d 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 em,h1 em .palavra{background:linear-gradient(180deg,#4bf0a0 12%,#16d97c 48%,#0d7f4a 96%);-webkit-background-clip:text;background-clip:text;color:transparent}
 h2:not(:has(em)) .palavra,h2:not(:has(em)):not(:has(.palavra)){background:linear-gradient(115deg,#f2f2f2,#b4b4b4 60%,#757575);-webkit-background-clip:text;background-clip:text}
 .palavra{padding-bottom:.14em;margin-bottom:-.14em}
 
-/* cantos retos em tudo */
-.cta,.zoom,.price,.guarantee,.valor-sep,.retrato,.modules img,.extras img,.dep-videos video,.tela-celular img,dialog img,.oficina-etapas button,.arrows button,dialog button{border-radius:2px!important}
 
 /* abertura: texto de um lado, vídeo do outro */
 .bio-topo h1,.bio-topo h1 *{font-weight:600!important}
@@ -38,11 +37,11 @@ section.wrap>.cta,.band .wrap>.cta{margin-inline:0}
 }
 
 /* botões */
-.cta{min-height:58px;width:min(100%,460px)!important;letter-spacing:.01em!important;font-weight:600!important;font-size:15px!important;box-shadow:inset 0 1px 0 #ffffff40,0 0 40px -14px #16d97c!important}
+.cta{min-height:58px;width:min(100%,460px)!important;letter-spacing:.01em!important;font-weight:600!important;font-size:15px!important;box-shadow:inset 0 1px 0 #ffffff40,0 14px 30px -18px #000!important}
 .cta:hover{scale:1;filter:brightness(1.08)}
 
 /* ícones de traço, com brilho, que se desenham quando entram na tela */
-.ico{--acento:var(--verde2);color:#f1f1f1;overflow:visible;filter:drop-shadow(0 0 7px #16d97c59)}
+.ico{--acento:var(--verde2);color:#f1f1f1;overflow:visible;filter:drop-shadow(0 0 7px #ffffff33)}
 .selos .ico{color:#f1f1f1;stroke-width:initial;width:17px!important;height:17px!important}
 .faixa .ico{width:22px;height:22px}
 .faixa.dor .ico{--acento:#ff5c5c;color:#f1f1f1;filter:drop-shadow(0 0 7px #ff4d4d66)}
@@ -50,17 +49,15 @@ section.wrap>.cta,.band .wrap>.cta{margin-inline:0}
 .js-anima .grid article.dentro .ico,.js-anima .passos p.dentro .ico{animation:desenha 1.5s .25s var(--ez) backwards}
 @keyframes desenha{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
 
-/* blocos colados, separados por um fio */
-.grid,.compare,.casos{gap:1px!important;background:var(--fio);border:1px solid var(--fio)}
-.grid article,.compare article,.casos article{border:0!important;border-radius:0!important;background:var(--tinta)!important;box-shadow:none!important;translate:none!important;padding:clamp(22px,2.3vw,32px)}
+/* cartões arredondados com fio */
+.grid,.compare,.casos{gap:16px!important}
+.grid article,.compare article,.casos article{border:1px solid var(--fio)!important;border-radius:20px!important;background:linear-gradient(180deg,#141414,#0d0d0d)!important;box-shadow:none!important;translate:none!important;padding:clamp(22px,2.3vw,32px)}
 .grid article,.compare article{position:relative;transition:background .4s var(--ez),opacity .8s var(--ez),filter .8s var(--ez)}
-.grid article:hover,.compare article:hover{background:var(--tinta1)!important}
-.grid article:after,.compare article:after{content:"";position:absolute;left:0;top:0;height:2px;width:0;background:var(--verde);transition:width .55s var(--ez)}
-.grid article:hover:after,.compare article:hover:after{width:100%}
+.grid article:hover,.compare article:hover{border-color:var(--fio2)!important}
 .grid:not(.tres){grid-template-columns:1fr 1fr}
-.grid i{display:grid;place-items:center;width:40px;height:40px;margin-bottom:20px;border:1px solid #16d97c73;background:#16d97c12;color:var(--verde2);font:500 15px "Geist"!important}
+.grid i{display:grid;place-items:center;width:40px;height:40px;margin-bottom:20px;border-radius:10px;border:1px solid var(--fio2);background:#ffffff0a;color:#ededed;font:500 15px "Geist"!important}
 .compare p,.dores article p,.exemplos article p{font-size:16.5px;margin-top:12px}
-.stats{gap:0!important;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--fio);background:var(--tinta);font-size:clamp(26px,2.8vw,40px)}
+.stats{border-radius:16px;gap:0!important;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--fio);background:var(--tinta);font-size:clamp(26px,2.8vw,40px)}
 .stats.tres-n{grid-template-columns:repeat(3,1fr);font-size:clamp(21px,2.3vw,32px)}
 .stats b{padding:18px 20px;background:none;color:var(--papel);font-weight:600!important;letter-spacing:-.04em}
 .stats b+b{border-left:1px solid var(--fio)}
@@ -81,24 +78,22 @@ section.wrap>.cta,.band .wrap>.cta{margin-inline:0}
 .steps{position:relative}
 .steps:before,.steps:after{content:"";position:absolute;left:20px;top:0;width:1px}
 .steps:before{bottom:0;background:var(--fio)}
-.steps:after{height:var(--linha,0);background:linear-gradient(180deg,var(--verde2),var(--verde));box-shadow:0 0 14px #16d97c8c}
+.steps:after{height:var(--linha,0);background:linear-gradient(180deg,#fff,#a8a8a8);box-shadow:0 0 12px #ffffff59}
 .steps{counter-reset:p}
 .steps article{border:0!important;padding:0 0 44px 66px;counter-increment:p}
-.steps article:before{content:counter(p);position:absolute;z-index:1;left:0;top:0;display:grid;place-items:center;width:41px;height:41px;border:1px solid var(--fio2);background:var(--tinta);color:#a3a3a3;font-size:15px;transition:.4s}
-.steps article.aceso:before{border-color:#16d97c;color:var(--verde2);background:#0b1f15;box-shadow:0 0 18px -4px #16d97c99}
-.steps small{letter-spacing:0;text-transform:none;font-size:14px;font-weight:400;color:var(--verde2);margin-bottom:6px}
+.steps article:before{content:counter(p);position:absolute;z-index:1;left:0;top:0;display:grid;place-items:center;width:41px;height:41px;border-radius:10px;border:1px solid var(--fio2);background:var(--tinta);color:#a3a3a3;font-size:15px;transition:.4s}
+.steps article.aceso:before{border-color:#d0d0d0;color:#fff;background:#1c1c1c;box-shadow:0 0 18px -6px #ffffff80}
+.steps small{letter-spacing:0;text-transform:none;font-size:14px;font-weight:400;color:#a3a3a3;margin-bottom:6px}
 @media(min-width:961px){.split:has(.steps){grid-template-columns:5fr 7fr;align-items:start}.split:has(.steps)>div:first-child{position:sticky;top:96px}
 #vinicius,#historia{align-items:center}}
 
 /* oferta, garantia e perguntas */
 .price,.guarantee{border:1px solid var(--fio2)!important;background:radial-gradient(80% 40% at 50% 0,#ffffff12,transparent),linear-gradient(180deg,#191919,#101010 60%)!important;box-shadow:inset 0 1px #ffffff10!important}
-.price:before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:2px;background:linear-gradient(90deg,transparent,var(--verde),transparent)}
-.ingresso{border-radius:4px!important}
 #oferta li:before{border-radius:0;width:17px;height:17px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 12.5 9.2 18.7 21 6' fill='none' stroke='%233ee896' stroke-width='2.6'/%3E%3C/svg%3E") center/100% no-repeat}
 .faq{max-width:none}
 .faq details{max-width:860px}
 summary:after{font-weight:300!important;font-size:30px}
-blockquote{border-left:2px solid var(--verde);padding-left:22px}
+blockquote{border-left:2px solid #6b6b6b;padding-left:22px}
 .fecho h2{font-size:clamp(32px,4.6vw,62px);max-width:20ch;letter-spacing:-.035em}
 .fecho h2,.fecho h2 *{font-weight:600!important}
 
@@ -117,3 +112,9 @@ blockquote{border-left:2px solid var(--verde);padding-left:22px}
 #oferta h2 em{white-space:nowrap}
 h2:not(:has(em)) .palavra,h2:not(:has(em)):not(:has(.palavra)){background:linear-gradient(180deg,#fff 20%,#9c9c9c);-webkit-background-clip:text;background-clip:text}
 @media(max-width:767px){.price .cta{font-size:13.5px!important;padding-inline:8px!important}}
+.extras .valor-sep strong,.extras .valor-sep .mes{color:#fafafa!important;-webkit-text-fill-color:#fafafa!important}
+.valor-sep span{color:#a3a3a3}
+summary:after,.oficina-etapas button span{color:#bdbdbd!important}
+.price .cta{animation:none!important}
+.tela-celular img{box-shadow:0 30px 70px -30px #000}
+.vsl-topo:before{display:none}
